@@ -79,10 +79,6 @@ For example: "Call the dentist due tomorrow 10:00" or "Pay the rent @12 Nov".
   the typed one.
 - If the date has passed, the due date button is red.
 
-![The Reminders screen](guide-images/android-remindersOn.png "the Reminders screen with “Ring like an alarm” on: which items, sound, volume, vibrate, ring for and ring again; then the quick snooze button, 15 min, and the snooze choices.")
-
-![The snooze sheet](guide-images/android-snoozeSheet.png "the sheet that “Snooze…” opens: 10 min, 30 min, 1 hour, 3 hours, 6 hours, Tomorrow 9:00, and “Pick a time…” across the bottom.")
-
 ![A due date typed in the add field](guide-images/typed-due.png "the add field with the text “Call the dentist due tomorrow 10:00”. A dotted line is under “due tomorrow 10:00”, and the due date button shows “Tomorrow, 10:00”.")
 
 After "due" or "@", the app knows these forms. Upper and lower case are the same.
@@ -498,6 +494,10 @@ web, so a change on the phone shows in the browser and the other way round.
 ![Adding an item with labels](guide-images/android-addLabelsKeyboard.png "the Android app while you add an item. The keyboard is open, and the row of chips is between the add field and the keyboard: first “Date”, then the labels. “home” and “health” are selected.")
 
 ![A due date typed in the add field](guide-images/android-addDueKeyboard.png "the add field with the text “Call the dentist due tomorrow 10:00”. The words “due tomorrow 10:00” are blue and underlined, and the first chip shows “Tomorrow, 10:00 ×”.")
+
+![The Reminders screen](guide-images/android-remindersOn.png "the Reminders screen with “Ring like an alarm” on: which items, sound, volume, vibrate, ring for and ring again; then the quick snooze button, 15 min, and the snooze choices.")
+
+![The snooze sheet](guide-images/android-snoozeSheet.png "the sheet that “Snooze…” opens: 10 min, 30 min, 1 hour, 3 hours, 6 hours, Tomorrow 9:00, and “Pick a time…” across the bottom.")
 
 ## Keys
 

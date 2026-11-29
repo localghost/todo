@@ -1,0 +1,6 @@
+<en-US>
+• Reminders can now ring like an alarm: the alarm sound, with vibration, also when the phone is on silent. Turn it on in the menu (⋮) under Reminders
+• New buttons in a reminder: a quick snooze (15 min) and Snooze… with more times, also on the lock screen
+• A snooze changes the due time, so the web shows it too
+• On the Reminders screen, choose the sound, the volume, the vibration and how long a reminder rings
+</en-US>
