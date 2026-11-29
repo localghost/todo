@@ -30,6 +30,7 @@ data class ListState(
     val labels: List<Label>? = null, // all labels, loaded when a picker opens
     val sheet: Item? = null, // the item open in the item sheet
     val gestureHint: Boolean = false, // show the hint about swipe and hold
+    val alarmHint: Boolean = false, // show the one-time card about loud reminders
 )
 
 /**
@@ -58,6 +59,7 @@ interface ListActions {
     fun undo()
     fun commit(pending: Pending)
     fun gestureHintSeen()
+    fun alarmHintSeen()
     fun setFilter(label: Label?)
     fun setToday(on: Boolean)
     fun resumed()
@@ -103,6 +105,10 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
             _state.update { it.copy(gestureHint = !seen) }
         }
         viewModelScope.launch {
+            val seen = app.alarmSettings.alarmHintSeen.first()
+            _state.update { it.copy(alarmHint = !seen) }
+        }
+        viewModelScope.launch {
             // At midnight the Today view changes. A sleeping phone wakes this
             // late, so resumed() checks the day too.
             while (true) {
@@ -122,6 +128,7 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
         try {
             val filter = _state.value.filter
             val today = _state.value.today
+            app.reminders.sendSnoozes(api) // snoozes made without a connection
             val list = api.items(filter?.id, today)
             val pending = _state.value.pending
             _state.update { s ->
@@ -211,6 +218,11 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
     override fun gestureHintSeen() {
         _state.update { it.copy(gestureHint = false) }
         viewModelScope.launch { app.sessions.setGestureHintSeen() }
+    }
+
+    override fun alarmHintSeen() {
+        _state.update { it.copy(alarmHint = false) }
+        viewModelScope.launch { app.alarmSettings.setAlarmHintSeen() }
     }
 
     /** Shows only the items with [label], or all with null. */

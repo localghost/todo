@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -114,6 +113,7 @@ import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.codeleet.toodoo.RemindersActivity
 import com.codeleet.toodoo.api.ApiClient
 import com.codeleet.toodoo.api.Item
 import com.codeleet.toodoo.api.Label
@@ -151,6 +151,7 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
     val listState = rememberLazyListState()
     val reorder = remember(listState) { Reorder(listState) }
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    val openReminders = { context.startActivity(Intent(context, RemindersActivity::class.java)) }
     val openWeb = { path: String -> context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(vm.server.trimEnd('/') + path))) }
 
     LifecycleResumeEffect(Unit) {
@@ -218,13 +219,11 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
                                     vm.loadLabels()
                                     picker = PickerFor.Filter
                                 })
-                                if (!vm.exactReminders()) {
-                                    DropdownMenuItem(text = { Text("Allow exact reminders") }, onClick = {
-                                        menuOpen = false
-                                        // Without it, Android may deliver reminders a few minutes late.
-                                        context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
-                                    })
-                                }
+                                // "Allow exact reminders" is on the Reminders screen.
+                                DropdownMenuItem(text = { Text("Reminders") }, onClick = {
+                                    menuOpen = false
+                                    openReminders()
+                                })
                                 DropdownMenuItem(text = { Text("Account (web)") }, onClick = {
                                     menuOpen = false
                                     openWeb("/account")
@@ -282,6 +281,17 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
                 }
                 if (state.gestureHint) {
                     item(key = "hint") { GestureHint(onClose = vm::gestureHintSeen) }
+                } else if (state.alarmHint) {
+                    // One card at a time: a new user sees this one after the hint about swipe and hold.
+                    item(key = "alarmHint") {
+                        AlarmHint(
+                            onSetUp = {
+                                vm.alarmHintSeen()
+                                openReminders()
+                            },
+                            onClose = vm::alarmHintSeen,
+                        )
+                    }
                 }
                 if (state.offline) {
                     item(key = "offline") {
@@ -689,6 +699,29 @@ private fun SortButton(sortDue: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 /** Shown above the list until the user closes it. */
+/** The one-time card about loud reminders (canvas page 26, frame H). */
+@Composable
+private fun AlarmHint(onSetUp: () -> Unit, onClose: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        color = colors.primaryContainer,
+        contentColor = colors.onPrimaryContainer,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+    ) {
+        Column(Modifier.padding(start = 14.dp, top = 12.dp, end = 6.dp, bottom = 4.dp)) {
+            Text("Reminders can now ring like an alarm, with snooze.", fontSize = 16.sp, modifier = Modifier.padding(end = 8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onClose) { Text("Not now") }
+                TextButton(
+                    onClick = onSetUp,
+                    colors = ButtonDefaults.textButtonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
+                ) { Text("Set up") }
+            }
+        }
+    }
+}
+
 @Composable
 private fun GestureHint(onClose: () -> Unit) {
     val colors = MaterialTheme.colorScheme

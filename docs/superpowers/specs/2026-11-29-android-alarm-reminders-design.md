@@ -1,7 +1,7 @@
 # Android: reminders that ring like an alarm, with snooze
 
 Date: 2026-11-29
-Status: proposal, waiting for review
+Status: approved 2026-11-29; built.
 Issue: #12
 Builds on: `2026-10-21-android-app-design.md` (section 4.2, reminders)
 Mockup: canvas "Todo app UI proposal", page "26 · Android alarm reminders".
