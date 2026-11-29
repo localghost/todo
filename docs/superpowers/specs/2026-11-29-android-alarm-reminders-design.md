@@ -38,7 +38,7 @@ notification is not enough.
 A loud reminder looks like today's reminder, with other buttons:
 
 - Title "Due now: 14:30", the item text, and a small alarm-bell mark next to "TooDoo".
-- Buttons: **Done** · **10 min** · **Snooze…**. Android allows at most three buttons. The
+- Buttons: **Done** · **15 min** · **Snooze…**. Android allows at most three buttons. The
   middle button is the quick snooze, and its time is a setting (section 5).
 - The sound loops until one of these happens: a tap on a button, a tap on the notification,
   a swipe away, opening the notification shade, or the end of "Ring for" (section 5).
@@ -52,16 +52,16 @@ is today, but with the same three buttons, so snoozing works the same everywhere
 
 ## 4. Snooze
 
-- **10 min** (the quick snooze) moves the due time at once, without opening the app. The
+- **15 min** (the quick snooze) moves the due time at once, without opening the app. The
   notification goes away and rings again at the new time.
 - **Snooze…** opens a small sheet over the lock screen (an activity with `showWhenLocked`),
   without unlocking the phone. It shows the item text and the snooze choices as large buttons,
-  for example **5 min · 15 min · 30 min · 1 hour · 3 hours · Tomorrow 9:00**, plus
-  **Pick a time…** (the time picker of the item sheet). One tap snoozes and closes the sheet.
+  by default **10 min · 30 min · 1 hour · 3 hours · 6 hours · Tomorrow 9:00**,
+  plus **Pick a time…** (the time picker of the item sheet). One tap snoozes and closes the sheet.
   The back key or a tap outside closes it without a snooze; the reminder then stays quiet in
   the shade.
-- A snooze changes the due time on the server, so the web shows the new time too. 5, 10, 15
-  and 30 minutes use `POST /items/{id}/postpone`, as the button "Postpone 10 min" does now.
+- A snooze changes the due time on the server, so the web shows the new time too. 10, 15 and
+  30 minutes use `POST /items/{id}/postpone`, as the button "Postpone 10 min" does now.
   The other choices set the new date and time with `PUT /items/{id}/due` (the phone computes
   them in its own time zone). That call keeps the repeat rule, so no server change is needed.
 - Without a connection the snooze cannot reach the server. The app then sets the alarm again
@@ -83,8 +83,8 @@ The menu line "Allow exact reminders" moves to this screen. Rows, top to bottom:
 | Vibrate | Off · Short · Long, like an alarm | Long, like an alarm |
 | Ring for | 15 sec · 30 sec · 1 min · 2 min · 5 min · Until I stop it | 1 min |
 | Ring again if I don't answer | Off · After 5 min · After 10 min (at most 3 times) | Off |
-| Quick snooze button | 5 min · 10 min · 15 min · 30 min | 10 min |
-| Snooze choices | Checkboxes: 5 min, 10 min, 15 min, 30 min, 1 hour, 2 hours, 3 hours, Tomorrow 9:00, Pick a time… | 5 min, 15 min, 30 min, 1 hour, 3 hours, Tomorrow 9:00, Pick a time… |
+| Quick snooze button | 5 min · 10 min · 15 min · 30 min | 15 min |
+| Snooze choices | Checkboxes: 10 min, 15 min, 30 min, 1 hour, 2 hours, 3 hours, 6 hours, Tomorrow 9:00, Pick a time… | 10 min, 30 min, 1 hour, 3 hours, 6 hours, Tomorrow 9:00, Pick a time… |
 | Show the text on the lock screen | on / off | on |
 | Do Not Disturb | A status line and **Open settings** (see below) | |
 | Exact reminders | A status line and **Allow** (only when not allowed) | |
