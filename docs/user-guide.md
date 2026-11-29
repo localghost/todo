@@ -79,6 +79,10 @@ For example: "Call the dentist due tomorrow 10:00" or "Pay the rent @12 Nov".
   the typed one.
 - If the date has passed, the due date button is red.
 
+![The Reminders screen](guide-images/android-remindersOn.png "the Reminders screen with “Ring like an alarm” on: which items, sound, volume, vibrate, ring for and ring again; then the quick snooze button, 15 min, and the snooze choices.")
+
+![The snooze sheet](guide-images/android-snoozeSheet.png "the sheet that “Snooze…” opens: 10 min, 30 min, 1 hour, 3 hours, 6 hours, Tomorrow 9:00, and “Pick a time…” across the bottom.")
+
 ![A due date typed in the add field](guide-images/typed-due.png "the add field with the text “Call the dentist due tomorrow 10:00”. A dotted line is under “due tomorrow 10:00”, and the due date button shows “Tomorrow, 10:00”.")
 
 After "due" or "@", the app knows these forms. Upper and lower case are the same.
@@ -458,9 +462,26 @@ web, so a change on the phone shows in the browser and the other way round.
     a new due date, goes to its place at once.
   - It works with the Today view and the label filter.
 - **Reminders:** the phone reminds you when an item is due, also when the app is closed. The
-  reminder has the buttons Done and Postpone 10 min. The app asks for permission to notify when
-  you set your first due date. Without a connection the app shows the last list it loaded; changes
-  need the connection.
+  reminder has three buttons: **Done**, the quick snooze (**15 min**) and **Snooze…**. "Snooze…"
+  opens a sheet over the lock screen with more times: 10 min, 30 min, 1 hour, 3 hours, 6 hours,
+  Tomorrow 9:00 and Pick a time…. A snooze changes the due time, so the web shows it too. The app
+  asks for permission to notify when you set your first due date. Without a connection the app
+  shows the last list it loaded; changes need the connection. A snooze without a connection
+  rings on the phone at the new time and reaches the server when you are back online.
+- **Ring like an alarm:** in the ⋮ menu, **Reminders** opens the reminder settings. Switch on
+  **Ring like an alarm** and a reminder rings with the alarm sound, on the alarm volume (also
+  when the phone is on silent), and vibrates until you tap it, swipe it away or open the
+  notifications. It is off until you switch it on. You can choose:
+  - which items ring: the items with a time, or all items with a due date (all-day items at 09:00);
+  - the sound, the volume (alarm or notification volume) and the vibration;
+  - how long it rings (from 15 sec to "Until I stop it"; then it stays in the notifications,
+    quiet), and whether it rings again after 5 or 10 minutes if you do not answer (at most 3 times);
+  - the time of the quick snooze button (5, 10, 15 or 30 minutes) and the times in the snooze sheet;
+  - whether the lock screen shows the item text.
+
+  The screen also shows whether Do Not Disturb lets the alarms ring (**Open settings** goes to
+  "Override Do Not Disturb"), the exact reminders permission, and a **Test** button that rings after
+  five seconds. The settings belong to the phone; the web does not have them.
 
 ![The list in the Android app](guide-images/android-list.png "the list in the Android app, with five open items and one done item. The tag button at the top opens the label list.")
 

@@ -5,6 +5,7 @@ import com.codeleet.toodoo.api.ApiClient
 import com.codeleet.toodoo.data.ListCache
 import com.codeleet.toodoo.data.Session
 import com.codeleet.toodoo.data.SessionStore
+import com.codeleet.toodoo.reminders.AlarmSettingsStore
 import com.codeleet.toodoo.reminders.Reminders
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
@@ -17,6 +18,8 @@ class TooDooApp : Application() {
         private set
     lateinit var reminders: Reminders
         private set
+    lateinit var alarmSettings: AlarmSettingsStore
+        private set
     private val http = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .callTimeout(30, TimeUnit.SECONDS)
@@ -27,6 +30,7 @@ class TooDooApp : Application() {
         sessions = SessionStore(this)
         cache = ListCache(filesDir)
         reminders = Reminders(this)
+        alarmSettings = AlarmSettingsStore(this)
         Reminders.createChannel(this)
     }
 

@@ -72,7 +72,15 @@ the two have different keys.
   reminds on the phone too. A due date set less than 30 minutes before it is due may be missed
   if the app is closed.
 - On Android 12 and newer, alarms are exact only if the user allows "Alarms & reminders" for the
-  app (menu: Allow exact reminders). Otherwise Android may deliver them a few minutes late.
+  app (menu: Reminders, then Allow). Otherwise Android may deliver them a few minutes late.
+- "Ring like an alarm" (spec `docs/superpowers/specs/2026-11-29-android-alarm-reminders-design.md`)
+  posts the reminder on a channel "alarms-…" with the alarm sound, `USAGE_ALARM`,
+  `CATEGORY_ALARM` and `FLAG_INSISTENT`. Android does not let an app change a channel's sound or
+  vibration, so a change of those settings makes a new channel and deletes the old one. "Ring
+  for" is an exact alarm that posts the reminder again, quiet. No full-screen intent is used.
+- Snoozes of 5 to 30 minutes use the server's postpone; longer ones set the due date and time.
+  A snooze without a connection is kept in `snoozes.json` and sent at the next load, unless the
+  item changed on the server meanwhile.
 - The phone notifies by itself. A browser tab that is open on a laptop notifies too.
 
 ## 6. Change the server

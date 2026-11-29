@@ -314,7 +314,7 @@ fun TimePickerDialog(time: String, zone: ZoneId, onPick: (String) -> Unit, onDis
 /** The inside of the time picker. The keyboard icon switches to two number fields and back. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TimePickerBody(state: TimePickerState, onOk: () -> Unit, onAllDay: () -> Unit, onDismiss: () -> Unit, startTyping: Boolean = false) {
+fun TimePickerBody(state: TimePickerState, onOk: () -> Unit, onAllDay: (() -> Unit)?, onDismiss: () -> Unit, startTyping: Boolean = false) {
     var typing by rememberSaveable { mutableStateOf(startTyping) }
     val colors = MaterialTheme.colorScheme
     Surface(shape = RoundedCornerShape(28.dp), color = colors.surface, tonalElevation = 6.dp) {
@@ -331,7 +331,7 @@ fun TimePickerBody(state: TimePickerState, onOk: () -> Unit, onAllDay: () -> Uni
                     if (typing) ClockIcon(colors.onSurfaceVariant, size = 24.dp) else KeyboardIcon(colors.onSurfaceVariant)
                 }
                 Spacer(Modifier.weight(1f))
-                TextButton(onClick = onAllDay) { Text("All day") }
+                if (onAllDay != null) TextButton(onClick = onAllDay) { Text("All day") }
                 TextButton(onClick = onDismiss) { Text("Cancel") }
                 TextButton(onClick = onOk) { Text("OK") }
             }

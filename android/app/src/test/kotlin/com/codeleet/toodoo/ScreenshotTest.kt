@@ -34,7 +34,12 @@ import com.android.resources.ScreenOrientation
 import com.codeleet.toodoo.api.Item
 import com.codeleet.toodoo.api.ItemList
 import com.codeleet.toodoo.api.Label
+import com.codeleet.toodoo.reminders.AlarmSettings
 import com.codeleet.toodoo.ui.AddBarPreview
+import com.codeleet.toodoo.ui.RemindersActions
+import com.codeleet.toodoo.ui.RemindersScreen
+import com.codeleet.toodoo.ui.RemindersUi
+import com.codeleet.toodoo.ui.SnoozeSheet
 import com.codeleet.toodoo.ui.LabelChipRow
 import com.codeleet.toodoo.ui.ItemSheetBody
 import com.codeleet.toodoo.ui.LabelPickerBody
@@ -97,6 +102,7 @@ abstract class Screens {
         override fun undo() {}
         override fun commit(pending: Pending) {}
         override fun gestureHintSeen() {}
+        override fun alarmHintSeen() {}
         override fun setFilter(label: Label?) {}
         override fun setToday(on: Boolean) {}
         override fun resumed() {}
@@ -386,4 +392,34 @@ class ScreenshotTest : Screens() {
             onClearFilter = {}, onColor = {}, onDelete = {}, onDismiss = {},
         )
     }
+
+    // Loud reminders (canvas page "26 · Android alarm reminders").
+    private fun reminders(ui: RemindersUi, open: String? = null) = snap(device = DeviceConfig.PIXEL_5.copy(screenHeight = 3900)) {
+        RemindersScreen(ui, object : RemindersActions {
+            override fun update(change: (AlarmSettings) -> AlarmSettings) {}
+            override fun pickSound() {}
+            override fun openDnd() {}
+            override fun allowExact() {}
+            override fun test() {}
+            override fun back() {}
+        }, open)
+    }
+
+    @Test
+    fun remindersOn() = reminders(RemindersUi(AlarmSettings(loud = true), "Phone's alarm sound (Cesium)", dndAllows = true, exact = true))
+
+    @Test
+    fun remindersOff() = reminders(RemindersUi(AlarmSettings(), "Phone's alarm sound (Cesium)", dndAllows = true, exact = false))
+
+    @Test
+    fun remindersRingFor() = reminders(RemindersUi(AlarmSettings(loud = true), "Phone's alarm sound (Cesium)", dndAllows = false, exact = true), open = "Ring for")
+
+    @Test
+    fun snoozeSheet() = snap {
+        SnoozeSheet("Send invoice to Kowalski", "due 14:30", AlarmSettings().sheetChoices(), onPick = { _, _ -> }, onDismiss = {})
+    }
+
+    // The first start after the update: the card about loud reminders.
+    @Test
+    fun listAlarmHint() = snap { ListScreen(screen(ListState(list = list, alarmHint = true))) }
 }

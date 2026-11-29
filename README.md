@@ -46,7 +46,8 @@ Privacy policy: https://toodoo.fly.dev/privacy (the text is in
   (a "Date" chip with Today, Tomorrow, a date and a time, or the typed "due tomorrow 10:00" as on the web), label chips
   under the add field and in the item sheet to label an item with one tap, creating a label from
   the label list at the top, and
-  reminders on the phone (also when the app is closed), with Done and Postpone buttons. See [docs/android.md](docs/android.md).
+  reminders on the phone (also when the app is closed), with Done, a quick snooze and a snooze sheet (10 min to Tomorrow 9:00),
+  and an option to ring like an alarm (sound, volume, vibration, how long it rings, set on the Reminders screen). See [docs/android.md](docs/android.md).
 
 ## Run it yourself
 

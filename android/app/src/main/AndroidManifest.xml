@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Loud reminders vibrate (spec 2026-11-29). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- No backups: the log-in token must not leave the phone. -->
     <application
@@ -25,6 +27,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".RemindersActivity"
+            android:exported="false"
+            android:label="Reminders"
+            android:parentActivityName=".MainActivity" />
+        <!-- The sheet behind "Snooze…": over the lock screen, in a task of its own. -->
+        <activity
+            android:name=".reminders.SnoozeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TooDoo.Snooze" />
         <receiver
             android:name=".reminders.ReminderReceiver"
             android:exported="false" />

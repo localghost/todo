@@ -14,7 +14,9 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         val app = applicationContext as TooDooApp
         val session = app.sessions.session.first() ?: return Result.success()
         return try {
-            val list = app.api(session).items()
+            val api = app.api(session)
+            app.reminders.sendSnoozes(api)
+            val list = api.items()
             app.cache.save(list)
             app.reminders.sync(list.items)
             Result.success()
