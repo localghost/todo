@@ -66,6 +66,9 @@ the two have different keys.
 
 ## 5. How reminders work
 
+This section describes the app with an account. Without an account (section 8), the app makes no
+background loads and sends no snoozes: it changes the list on the phone directly.
+
 - After each load of the list, the app sets an alarm for each open item with a due time in the
   future. All-day items remind at 09:00, as on the web.
 - The app also loads the list every 30 minutes in the background, so a due date set on the web
@@ -85,7 +88,7 @@ the two have different keys.
 
 ## 6. Change the server
 
-The log-in screen has the server address under "Server". It is `https://toodoo.fly.dev` unless
+The log-in screen (start screen, "Log in or sign up") has the server address under "Server". It is `https://toodoo.fly.dev` unless
 you change it. Only `https://` addresses work, except `http://10.0.2.2` (the computer, seen from
 the emulator) and `http://127.0.0.1`.
 
@@ -108,3 +111,21 @@ the emulator) and `http://127.0.0.1`.
 - Before each new upload, raise `versionCode` in `android/app/build.gradle.kts` by 1. Google Play
   takes each `versionCode` only once. `versionName` uses semantic versioning (for example `1.0.1`),
   and users see it on Google Play.
+
+## 8. Use without an account
+
+The reasons are in [ADR 1](adr/0001-android-without-an-account.md).
+
+- The app is in one of three modes (`data/Mode.kt`): no choice yet, account, or local. `SessionStore`
+  keeps the mode. If a session and local mode are both there, local mode wins.
+- The screens use the interface `TodoSource`. `ApiClient` is the source with an account, and
+  `LocalStore` is the source in local mode.
+- `LocalStore` keeps the list in memory and in the file `local.json`. Each change goes to the file
+  first and then to the memory.
+- The rules of the list are in `data/LocalRules.kt`. They are a copy of the rules in `internal/todo`.
+  If you change a rule in one place, change it in the other place too.
+- If the app cannot read `local.json`, it keeps it under another name, starts an empty list and shows
+  a message.
+- `NetworkGuard` is an interceptor of the shared OkHttp client. In local mode it refuses every
+  request, so a mistake in the code cannot send data.
+- When the user leaves local mode, the file stays and the reminders stop.

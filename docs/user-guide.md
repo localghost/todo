@@ -5,6 +5,9 @@ it: items, their order, due dates, reminders and labels. Open the app at https:/
 
 ## Get started
 
+You can use TooDoo with an account, in the browser and on your phone. On an Android phone you can
+also [use it without an account](#use-the-app-without-an-account).
+
 ### Create an account
 
 1. Open https://toodoo.fly.dev and click **Sign up**.
@@ -382,15 +385,19 @@ On a touch screen:
 
 ## Android app
 
-There is also an app for Android phones (Android 8.0 and newer). It shows the same list as the
-web, so a change on the phone shows in the browser and the other way round.
+There is also an app for Android phones (Android 8.0 and newer). You can use it in two ways:
+
+- **Without an account:** your list stays on your phone. See
+  [Use the app without an account](#use-the-app-without-an-account).
+- **With an account:** the app shows the same list as the web, so a change on the phone shows in the
+  browser and the other way round.
 
 - **Install:** get the app from Google Play:
   https://play.google.com/store/apps/details?id=com.codeleet.toodoo
-- **Log in** with your username and password. You stay logged in while you open the app at
+- **Log in:** on the start screen, tap **Log in or sign up**. Then type your username and password. You stay logged in while you open the app at
   least every two weeks. Sign-up, the password change and deleting the account are on the web;
   the menu's "Account (web)" opens that page.
-- **Privacy policy:** "Privacy policy" on the login screen and in the menu (⋮) opens
+- **Privacy policy:** "Privacy policy" on the start screen, on the login screen and in the menu (⋮) opens
   https://toodoo.fly.dev/privacy in the browser.
 - **The list:** swipe a row to the right to mark it done (on a done row, the same swipe marks it
   not done again). Swipe a row to the left to delete it. Both show Undo for a few seconds, and
@@ -498,6 +505,30 @@ web, so a change on the phone shows in the browser and the other way round.
 ![The Reminders screen](guide-images/android-remindersOn.png "the Reminders screen with “Ring like an alarm” on: which items, sound, volume, vibrate, ring for and ring again; then the quick snooze button, 15 min, and the snooze choices.")
 
 ![The snooze sheet](guide-images/android-snoozeSheet.png "the sheet that “Snooze…” opens: 10 min, 30 min, 1 hour, 3 hours, 6 hours, Tomorrow 9:00, and “Pick a time…” across the bottom.")
+
+### Use the app without an account
+
+On the start screen, tap **Use without an account**. The app shows what this means. Tap **Start**, and
+your list opens.
+
+![The start screen](guide-images/android-start.png "the start screen of the Android app. “Use without an account” is the main button, and “Log in or sign up” is below it.")
+
+- **Your list stays on your phone.** The app makes no internet connection, and nobody else gets your
+  list. It also works in airplane mode.
+- **There is no copy of the list.** If you uninstall the app or lose the phone, the list is gone.
+- **You cannot move the list to an account later.**
+- Items, due dates, labels, the Today view, the sort button and the reminders work as described
+  above. You do not see the list on the web, and nothing in the app needs a connection. You cannot
+  set a repeat.
+- The line under "TooDoo" says **on this phone**.
+
+![The list without an account](guide-images/android-listLocal.png "the list in the Android app without an account. The line at the top says “5 open · 1 done · on this phone”.")
+
+To change to an account, open the ⋮ menu and tap **Use with an account…**, then **Go to log-in**. Your
+list stays on the phone, but its reminders stop, and the account does not get a copy.
+
+To open the list again, log out if you are logged in. Then tap the back arrow on the login screen
+and tap **Use without an account**. The list and its reminders come back.
 
 ## Keys
 

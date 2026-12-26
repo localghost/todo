@@ -2,7 +2,7 @@
 
 - **Date:** 2026-10-31. Last change: 2026-11-19.
 - **Status:** accepted, released
-- **Sources:** commit 5695cad; canvas page 10; issues #6, #13
+- **Sources:** commits 5695cad, 0eebbae; canvas page 10; issues #6, #13
 - **Written:** 2026-12-26, after the release, from the commits and the design canvas
 
 ## Decisions
@@ -16,7 +16,8 @@
 4. **The × on the date button says no.** The words then stay in the text.
 5. **The last action wins** if the user types a date and also picks one in the calendar.
 6. **A date of this year that has passed is overdue,** not a date of the next year.
-7. **The test cases are in one JSON file,** so an Android version can use the same cases.
+7. **The test cases are in one JSON file,** and the Android app uses the same cases (since 2026-11-19).
 
-Android has no typed date yet (#13). It got a "Date" chip with quick choices, see the
+On Android the words are blue and underlined, because Compose cannot draw a dotted line there. The
+app also has a "Date" chip with quick choices, see the
 [design](../superpowers/specs/2026-11-19-android-add-due-design.md).
