@@ -70,7 +70,7 @@ plugins, so a change of the generator later touches only the config file.
 |------|------|
 | Home (what TooDoo is, links to the web app and Google Play) | `index.md` |
 | Get started, Items, Order of the items, Due dates, Reminders, Labels, On a phone, Keys | `web/*.md` |
-| Android app, Use the app without an account | `android/*.md` |
+| Android app (with its section "Use the app without an account") | `android/index.md` |
 
 The screenshots move from `docs/guide-images/` to `docs/guide/images/` (web) and
 `docs/guide/android/images/` (Android). `mise run guide:shots` and `mise run android:shots` write
@@ -96,8 +96,10 @@ Each run takes the newest tag of each kind and builds the site from both:
 - everything else (the home page, the web pages, `zensical.toml`) from the newest `web-*` tag.
 
 So a web deploy never publishes unreleased Android text, and an Android release never publishes
-undeployed web text. The menu lists the Android pages by folder, so a new Android page shows
-without a change of the web side.
+undeployed web text. The menu comes from `zensical.toml` (web side) and lists `android/index.md`.
+A new Android page goes live with its release, linked from the Android page, and gets its own
+menu line with the next web deploy. (Found during the work: Zensical cannot list a folder in the
+menu.)
 
 If no `web-*` tag exists yet (before the first deploy after this change), the workflow stops with a
 clear error. The first `fly:deploy` after the merge publishes the first site.
