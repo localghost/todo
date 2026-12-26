@@ -13,6 +13,9 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -45,6 +48,7 @@ private const val VERSION = 1
 
 private fun itemGone() = ApiException(404, "not_found", "This item no longer exists.")
 private fun labelGone() = ApiException(404, "not_found", "This label no longer exists.")
+private fun notRead() = ApiException(500, "not_read", "The list could not be read. Please try again.")
 private fun notSaved() = ApiException(507, "not_saved", "The change could not be saved. Is the phone's storage full?")
 
 /**
@@ -62,11 +66,15 @@ class LocalStore(
     private val file = File(dir, "local.json")
     private val lock = Mutex()
     private var data: LocalData? = null // null until the first use
-    private var damaged = false
+    private val damagedNotice = File(dir, "local-damaged.notice") // there until the user has been told
+    private val _changes = MutableStateFlow(0)
+
+    /** A new value after each saved change, also one that a reminder button makes. */
+    val changes: StateFlow<Int> = _changes
 
     /** True once, if the file could not be read and a new list was started. */
     suspend fun takeDamaged(): Boolean = read {
-        damaged.also { damaged = false }
+        damagedNotice.delete()
     }
 
     override suspend fun items(labelId: Long?, today: Boolean): ItemList = read { d ->
@@ -219,6 +227,7 @@ class LocalStore(
             if (new != old) {
                 save(new)
                 data = new
+                _changes.update { it + 1 }
             }
             result(new)
         }
@@ -230,18 +239,25 @@ class LocalStore(
 
     private fun load(): LocalData {
         if (!file.exists()) return LocalData(VERSION)
-        runCatching {
-            json.decodeFromString<LocalData>(file.readText()).also { d ->
+        val text = try {
+            file.readText()
+        } catch (e: IOException) {
+            throw notRead() // not damage: the file stays, and the next try can work
+        }
+        try {
+            return json.decodeFromString<LocalData>(text).also { d ->
                 check(d.version == VERSION)
                 d.items.forEach { it.dueAt?.let(Instant::parse) }
             }
-        }.onSuccess { return it }
+        } catch (e: Exception) {
+            // Damaged, see below.
+        }
         // Keep the damaged file: a new list must not overwrite it.
+        runCatching { damagedNotice.createNewFile() }
         val copy = generateSequence(1) { it + 1 }
             .map { File(dir, if (it == 1) "local-damaged.json" else "local-damaged-$it.json") }
             .first { !it.exists() }
         if (!file.renameTo(copy)) throw notSaved()
-        damaged = true
         return LocalData(VERSION)
     }
 

@@ -269,6 +269,39 @@ class LocalStoreTest {
         assertFalse(store().takeDamaged())
     }
 
+    // A reminder button can be the first to read the damaged file, in a process that ends before the screen opens.
+    @Test
+    fun damageIsToldInALaterProcess() = runBlocking {
+        file.writeText("{oops")
+        store().items()
+        assertTrue(store().takeDamaged())
+        assertFalse(store().takeDamaged())
+    }
+
+    // A read error is not damage: the file must stay in its place.
+    @Test
+    fun readErrorKeepsTheFile() = runBlocking {
+        file.mkdir() // exists, but reading it fails
+        refused(500, "not_read", "The list could not be read. Please try again.") { store().items() }
+        assertTrue(file.exists())
+        assertFalse(File(folder.root, "local-damaged.json").exists())
+    }
+
+    // The open list hears of a change that a reminder button makes.
+    @Test
+    fun changesAreAnnounced() = runBlocking {
+        val s = store()
+        val start = s.changes.value
+        val item = s.addItem("a")
+        val added = s.changes.value
+        assertTrue(added != start)
+        s.items()
+        s.setDone(item.id, false) // changes nothing
+        assertEquals(added, s.changes.value)
+        s.setDone(item.id, true)
+        assertTrue(s.changes.value != added)
+    }
+
     // A readable file with a bad value must not fail at each start.
     @Test
     fun badValuesAreDamageToo() = runBlocking {

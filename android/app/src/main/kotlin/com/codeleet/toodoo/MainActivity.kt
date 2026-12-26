@@ -46,10 +46,15 @@ class MainActivity : ComponentActivity() {
                     when (val m = mode) {
                         null -> {}
                         Mode.None -> if (logIn) {
-                            BackHandler { logIn = false }
-                            LoginScreen(viewModel { LoginViewModel(app) }, onBack = { logIn = false })
+                            val login = viewModel { LoginViewModel(app) }
+                            val back = {
+                                login.cancel()
+                                logIn = false
+                            }
+                            BackHandler(onBack = back)
+                            LoginScreen(login, onBack = back)
                         } else {
-                            StartScreen(onLocal = { lifecycleScope.launch { app.sessions.startLocal() } }, onLogIn = { logIn = true })
+                            StartScreen(onLocal = { lifecycleScope.launch { app.startLocal() } }, onLogIn = { logIn = true })
                         }
                         // A new log-in or a new start without an account gets a new list (the key).
                         is Mode.Account -> ListScreen(viewModel(key = m.session.token) { ListViewModel(app, m) })

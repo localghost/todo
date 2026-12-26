@@ -7,6 +7,7 @@ import com.codeleet.toodoo.api.ApiClient
 import com.codeleet.toodoo.api.ApiException
 import com.codeleet.toodoo.api.OfflineException
 import com.codeleet.toodoo.data.Session
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -46,6 +47,14 @@ class LoginViewModel(private val app: TooDooApp) : ViewModel(), LoginActions {
     override fun setPassword(v: String) = _state.update { it.copy(password = v, error = null) }
     override fun setServer(v: String) = _state.update { it.copy(server = v, error = null) }
 
+    private var running: Job? = null
+
+    /** The user left the form: a log-in that still runs must not open the list later. */
+    fun cancel() {
+        running?.cancel()
+        _state.update { it.copy(busy = false) }
+    }
+
     override fun logIn() {
         val s = _state.value
         if (s.busy) return
@@ -59,7 +68,7 @@ class LoginViewModel(private val app: TooDooApp) : ViewModel(), LoginActions {
             return
         }
         _state.update { it.copy(busy = true, error = null) }
-        viewModelScope.launch {
+        running = viewModelScope.launch {
             try {
                 val res = api.login(s.username.trim(), s.password)
                 // The session changes the screen to the list.

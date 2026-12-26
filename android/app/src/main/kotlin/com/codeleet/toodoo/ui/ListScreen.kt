@@ -132,6 +132,17 @@ import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.launch
 
+/** Shows [message] in the snackbar. [onShown] forgets it after that: a new message key would end the snackbar at once. */
+@Composable
+internal fun MessageEffect(message: String?, snackbar: SnackbarHostState, onShown: () -> Unit) {
+    LaunchedEffect(message) {
+        message?.let {
+            snackbar.showSnackbar(it)
+            onShown()
+        }
+    }
+}
+
 /** The lines of the ⋮ menu. Without an account there is no account page and no log-out. */
 @Composable
 fun ListMenu(vm: ListActions, list: ItemList?, onClose: () -> Unit, onClear: () -> Unit, onLabels: () -> Unit, onLeave: () -> Unit) {
@@ -184,12 +195,7 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
         vm.resumed()
         onPauseOrDispose {}
     }
-    LaunchedEffect(state.message) {
-        state.message?.let {
-            vm.messageShown()
-            snackbar.showSnackbar(it)
-        }
-    }
+    MessageEffect(state.message, snackbar, vm::messageShown)
     state.pending?.let { p ->
         LaunchedEffect(p) {
             val what = when {

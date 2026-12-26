@@ -46,6 +46,12 @@ class TooDooApp : Application() {
         Reminders.createChannel(this)
     }
 
+    /** Starts the use without an account. Requests that already run (a slow log-in) stop: the guard only refuses new ones. */
+    suspend fun startLocal() {
+        sessions.startLocal()
+        http.dispatcher.cancelAll()
+    }
+
     fun api(session: Session) = ApiClient(http, session.server, session.token)
 
     /** Where the list is in [mode]; null when no mode is chosen. */

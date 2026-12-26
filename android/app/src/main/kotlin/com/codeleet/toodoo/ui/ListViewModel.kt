@@ -17,6 +17,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -128,7 +129,12 @@ class ListViewModel(private val app: TooDooApp, mode: Mode) : ViewModel(), ListA
                 if (_state.value.today) refresh()
             }
         }
-        if (!local) app.reminders.startBackgroundLoads()
+        if (local) {
+            // A reminder button changes the list too, also while it is on the screen.
+            viewModelScope.launch { app.local.changes.drop(1).collect { reload() } }
+        } else {
+            app.reminders.startBackgroundLoads()
+        }
     }
 
     override fun refresh() {
