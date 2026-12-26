@@ -40,7 +40,11 @@ import com.codeleet.toodoo.ui.RemindersActions
 import com.codeleet.toodoo.ui.RemindersScreen
 import com.codeleet.toodoo.ui.RemindersUi
 import com.codeleet.toodoo.ui.SnoozeSheet
+import com.codeleet.toodoo.ui.StartLocalDialog
+import com.codeleet.toodoo.ui.StartScreen
 import com.codeleet.toodoo.ui.LabelChipRow
+import com.codeleet.toodoo.ui.LeaveLocalDialog
+import com.codeleet.toodoo.ui.ListMenu
 import com.codeleet.toodoo.ui.ItemSheetBody
 import com.codeleet.toodoo.ui.LabelPickerBody
 import com.codeleet.toodoo.ui.ListActions
@@ -89,10 +93,11 @@ abstract class Screens {
         Item(15, "Call the bank about the card", true, labels = listOf(money)),
     )
 
-    protected fun screen(state: ListState) = object : ListActions {
+    protected fun screen(state: ListState, local: Boolean = false) = object : ListActions {
         override val state = MutableStateFlow(state)
         override val username = "zbyszek"
         override val server = "https://toodoo.fly.dev"
+        override val local = local
         override fun exactReminders() = true
         override fun messageShown() {}
         override fun refresh() {}
@@ -121,6 +126,7 @@ abstract class Screens {
         override fun setSortDue(on: Boolean) {}
         override fun clearDone() {}
         override fun logOut() {}
+        override fun leaveLocal() {}
     }
 
     protected fun snap(dark: Boolean = false, device: DeviceConfig? = null, content: @Composable () -> Unit) {
@@ -187,6 +193,32 @@ class ScreenshotTest : Screens() {
     @get:Rule
     override val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5, maxPercentDifference = 0.1)
 
+    // The start screen (issue #21, canvas page 17, option E3).
+    @Test
+    fun start() = snap { StartScreen(onLocal = {}, onLogIn = {}) }
+
+    @Test
+    fun startDark() = snap(dark = true) { StartScreen(onLocal = {}, onLogIn = {}) }
+
+    @Test
+    fun startSmallPhone() = snap(device = DeviceConfig.NEXUS_4) { StartScreen(onLocal = {}, onLogIn = {}) }
+
+    @Test
+    fun startLocalDialog() = snap { StartLocalDialog(onStart = {}, onDismiss = {}) }
+
+    // The list without an account: only on this phone.
+    @Test
+    fun listLocal() = snap { ListScreen(screen(ListState(list = list), local = true)) }
+
+    @Test
+    fun listLocalMenu() = snap { Column { ListMenu(screen(ListState(list = list), local = true), list, onClose = {}, onClear = {}, onLabels = {}, onLeave = {}) } }
+
+    @Test
+    fun listMenu() = snap { Column { ListMenu(screen(ListState(list = list)), list, onClose = {}, onClear = {}, onLabels = {}, onLeave = {}) } }
+
+    @Test
+    fun leaveLocalDialog() = snap { LeaveLocalDialog(onLeave = {}, onDismiss = {}) }
+
     // The login screen, with the link to the privacy policy under the sign-up
     // link (canvas page 17, "link to the privacy policy", option A).
     @Test
@@ -197,7 +229,7 @@ class ScreenshotTest : Screens() {
             override fun setPassword(v: String) {}
             override fun setServer(v: String) {}
             override fun logIn() {}
-        })
+        }, onBack = {})
     }
 
     @Test

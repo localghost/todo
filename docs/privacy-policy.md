@@ -1,6 +1,6 @@
 # Privacy policy
 
-This policy is effective from 2026-10-28.
+This policy is effective from 2026-12-26.
 
 This policy tells you what data toodoo stores about you, why, and for how long. It also tells you
 what your rights are.
@@ -20,6 +20,9 @@ This policy covers:
 The Android app can also connect to a server that another person runs. In that case, the person who
 runs that server is responsible for the data on it, and this policy does not cover it.
 
+You can also use the Android app without an account. Then we get no data from you: see "The Android
+app without an account".
+
 ## Summary
 
 - We store only what the app needs to work: your account, your items and your labels.
@@ -28,6 +31,7 @@ runs that server is responsible for the data on it, and this policy does not cov
 - We do not use analytics or crash reporting.
 - We do not sell your data, and we do not send you emails.
 - You can delete your account and all your data at any time.
+- You can use the Android app without an account. Then your list stays on your phone.
 
 ## What data we store, and why
 
@@ -42,7 +46,8 @@ runs that server is responsible for the data on it, and this policy does not cov
 | Your IP address, in the memory of the server | To limit the number of log-in and sign-up attempts, which protects accounts from attacks | Art. 6(1)(f): our interest in a safe service | 15 minutes to 1 hour. It is lost when the server restarts. |
 | Your IP address in the server log, only when the server blocks a log-in or a sign-up | To find and stop attacks | Art. 6(1)(f) | As long as Fly.io keeps its logs (see "Who else gets your data") |
 
-You must give a username and a password to use toodoo. Without them, we cannot make an account for you.
+You must give a username and a password to use toodoo with an account. Without them, we cannot make an
+account for you.
 
 We do not use your data for profiling. We do not make automated decisions about you.
 
@@ -57,9 +62,23 @@ consent:
 
 We do not use cookies for ads, analytics or tracking.
 
-## Data on your phone (Android app)
+## The Android app without an account
 
-The Android app stores these on your phone, in storage that only the app can read:
+If you choose "Use without an account" in the Android app:
+
+- The app makes no internet connection. It sends nothing to us or to anyone else.
+- Your items and labels are only on your phone, in storage that only the app can read.
+- There is no backup. If you uninstall the app or lose the phone, the list is gone.
+- If you change to an account, the app does not copy this list to the account. The list stays on your
+  phone until you delete its items or uninstall the app.
+- If the app cannot read the file of your list, it keeps a copy of the file on your phone. Only
+  uninstalling the app deletes this copy.
+
+A tap on "Privacy policy" opens this page in your browser. Your browser then connects to our server.
+
+## Data on your phone (Android app with an account)
+
+With an account, the Android app stores these on your phone, in storage that only the app can read:
 
 - the server address, your username and your log-in token
 - a copy of your last list, so that you can see it without a network connection
@@ -71,7 +90,7 @@ The app turns off Android backups, so this data does not go to a cloud backup.
 
 The app asks for these permissions:
 
-- internet, to connect to the server
+- internet, to connect to the server. Without an account, the app does not use it.
 - notifications, alarms and "run at start-up", to show reminders for your due dates
 
 The phone makes the reminders itself. No push service gets your data.

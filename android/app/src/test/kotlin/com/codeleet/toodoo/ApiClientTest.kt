@@ -60,7 +60,7 @@ class ApiClientTest {
     fun sortDueSettingAndList() = runTest {
         server.enqueue(MockResponse().setBody("""{"id":1,"username":"zbyszek","hide_done":false,"sort_due":true}"""))
         server.enqueue(MockResponse().setBody("""{"items":[],"open":0,"done":0,"hide_done":false,"sort_due":true,"label":null}"""))
-        assertTrue(client().setSortDue(true).sortDue)
+        client().setSortDue(true)
         val req = server.takeRequest()
         assertEquals("PUT", req.method)
         assertEquals("/api/v1/settings", req.path)

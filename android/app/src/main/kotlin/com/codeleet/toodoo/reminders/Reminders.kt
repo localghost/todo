@@ -4,7 +4,6 @@ import android.app.AlarmManager
 import android.app.Notification
 import android.media.AudioAttributes
 import android.media.RingtoneManager
-import com.codeleet.toodoo.api.ApiClient
 import com.codeleet.toodoo.api.ApiException
 import com.codeleet.toodoo.api.OfflineException
 import android.app.NotificationChannel
@@ -23,6 +22,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.codeleet.toodoo.api.Item
 import com.codeleet.toodoo.api.json
+import com.codeleet.toodoo.data.TodoSource
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -118,12 +118,12 @@ class Reminders(private val context: Context) {
      * item changed on the server meanwhile (its due time is not the one the
      * snooze replaced), or is gone or done.
      */
-    suspend fun sendSnoozes(api: ApiClient) {
+    suspend fun sendSnoozes(server: TodoSource) {
         for (snooze in synchronized(lock) { loadSnoozes() }) {
             try {
-                val item = api.item(snooze.id)
+                val item = server.item(snooze.id)
                 val due = item.dueAt?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
-                if (!item.done && due == snooze.was) api.setDue(snooze.id, snooze.date, snooze.time)
+                if (!item.done && due == snooze.was) server.setDue(snooze.id, snooze.date, snooze.time)
             } catch (e: OfflineException) {
                 return
             } catch (e: ApiException) {
@@ -133,8 +133,14 @@ class Reminders(private val context: Context) {
         }
     }
 
-    /** Cancels all alarms and the background loads (log-out). */
+    /**
+     * Cancels all alarms and the background loads, and closes the reminders on
+     * the screen (log-out, or the end of the use without an account). "Done"
+     * on an old reminder could change an item of the next list.
+     */
     fun clear() = synchronized(lock) {
+        context.getSystemService(NotificationManager::class.java).activeNotifications
+            .forEach { ReminderReceiver.close(context, it.id.toLong()) }
         load().forEach { cancel(it.id) }
         file.delete()
         snoozeFile.delete()

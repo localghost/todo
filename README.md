@@ -47,7 +47,8 @@ Privacy policy: https://toodoo.fly.dev/privacy (the text is in
   under the add field and in the item sheet to label an item with one tap, creating a label from
   the label list at the top, and
   reminders on the phone (also when the app is closed), with Done, a quick snooze and a snooze sheet (10 min to Tomorrow 9:00),
-  and an option to ring like an alarm (sound, volume, vibration, how long it rings, set on the Reminders screen). See [docs/android.md](docs/android.md).
+  and an option to ring like an alarm (sound, volume, vibration, how long it rings, set on the Reminders screen).
+  It also works without an account: then the list stays only on the phone, and the app makes no internet connection. See [docs/android.md](docs/android.md).
 
 ## Run it yourself
 
