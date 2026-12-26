@@ -116,6 +116,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.codeleet.toodoo.RemindersActivity
 import com.codeleet.toodoo.api.ApiClient
 import com.codeleet.toodoo.api.Item
+import com.codeleet.toodoo.api.ItemList
 import com.codeleet.toodoo.api.Label
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -131,6 +132,31 @@ import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.launch
 
+/** The lines of the ⋮ menu. Without an account there is no account page and no log-out. */
+@Composable
+fun ListMenu(vm: ListActions, list: ItemList?, onClose: () -> Unit, onClear: () -> Unit, onLabels: () -> Unit, onLeave: () -> Unit) {
+    val context = LocalContext.current
+    val open = { url: String -> context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+
+    @Composable
+    fun line(text: String, enabled: Boolean = true, action: () -> Unit) =
+        DropdownMenuItem(text = { Text(text) }, enabled = enabled, onClick = {
+            onClose()
+            action()
+        })
+
+    val hide = list?.hideDone == true
+    line(if (hide) "Show done items" else "Hide done items") { vm.setHideDone(!hide) }
+    line("Clear done items", enabled = (list?.done ?: 0) > 0, action = onClear)
+    line("Labels", action = onLabels)
+    // "Allow exact reminders" is on the Reminders screen.
+    line("Reminders") { context.startActivity(Intent(context, RemindersActivity::class.java)) }
+    if (!vm.local) line("Account (web)") { open(vm.server.trimEnd('/') + "/account") }
+    line("Privacy policy") { open(ApiClient.PRIVACY_POLICY) }
+    HorizontalDivider()
+    if (vm.local) line("Use with an account…", action = onLeave) else line("Log out ${vm.username}", action = vm::logOut)
+}
+
 /**
  * The add field as if the keyboard were open, with [text] typed and the
  * labels [picked]. Only for the screenshots of the guide: they have no real
@@ -145,6 +171,7 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
     val snackbar = remember { SnackbarHostState() }
     var menuOpen by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
+    var leaving by remember { mutableStateOf(false) }
     var picker by remember { mutableStateOf<PickerFor?>(null) }
     val list = state.list
     val context = LocalContext.current
@@ -152,7 +179,6 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
     val reorder = remember(listState) { Reorder(listState) }
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val openReminders = { context.startActivity(Intent(context, RemindersActivity::class.java)) }
-    val openWeb = { path: String -> context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(vm.server.trimEnd('/') + path))) }
 
     LifecycleResumeEffect(Unit) {
         vm.resumed()
@@ -191,7 +217,7 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
                         Column {
                             Text("TooDoo", fontWeight = FontWeight.Bold)
                             if (list != null) {
-                                Text("${list.open} open · ${list.done} done", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("${list.open} open · ${list.done} done" + if (vm.local) " · on this phone" else "", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     },
@@ -205,38 +231,16 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
                         Box {
                             IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                val hide = list?.hideDone == true
-                                DropdownMenuItem(text = { Text(if (hide) "Show done items" else "Hide done items") }, onClick = {
-                                    menuOpen = false
-                                    vm.setHideDone(!hide)
-                                })
-                                DropdownMenuItem(text = { Text("Clear done items") }, enabled = (list?.done ?: 0) > 0, onClick = {
-                                    menuOpen = false
-                                    confirmClear = true
-                                })
-                                DropdownMenuItem(text = { Text("Labels") }, onClick = {
-                                    menuOpen = false
-                                    vm.loadLabels()
-                                    picker = PickerFor.Filter
-                                })
-                                // "Allow exact reminders" is on the Reminders screen.
-                                DropdownMenuItem(text = { Text("Reminders") }, onClick = {
-                                    menuOpen = false
-                                    openReminders()
-                                })
-                                DropdownMenuItem(text = { Text("Account (web)") }, onClick = {
-                                    menuOpen = false
-                                    openWeb("/account")
-                                })
-                                DropdownMenuItem(text = { Text("Privacy policy") }, onClick = {
-                                    menuOpen = false
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ApiClient.PRIVACY_POLICY)))
-                                })
-                                HorizontalDivider()
-                                DropdownMenuItem(text = { Text("Log out ${vm.username}") }, onClick = {
-                                    menuOpen = false
-                                    vm.logOut()
-                                })
+                                ListMenu(
+                                    vm, list,
+                                    onClose = { menuOpen = false },
+                                    onClear = { confirmClear = true },
+                                    onLabels = {
+                                        vm.loadLabels()
+                                        picker = PickerFor.Filter
+                                    },
+                                    onLeave = { leaving = true },
+                                )
                             }
                         }
                     },
@@ -371,6 +375,15 @@ fun ListScreen(vm: ListActions, addBarPreview: AddBarPreview? = null) {
         }
     }
 
+    if (leaving) {
+        LeaveLocalDialog(
+            onLeave = {
+                leaving = false
+                vm.leaveLocal()
+            },
+            onDismiss = { leaving = false },
+        )
+    }
     if (confirmClear && list != null) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
