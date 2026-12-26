@@ -26,6 +26,12 @@
 - Do not update an archived design when a later feature changes the app. It shows the original
   thinking and can be out of date. For the current state, read the code, the guide and the ADRs.
 
+## Plans
+
+- Write an implementation plan in `docs/superpowers/plans/` and commit it while the work is running.
+- When the plan is implemented, delete it in the same branch, before the merge. It stays in the git
+  history. First move each decision that is only in the plan to an ADR.
+
 ## Decisions (ADRs)
 
 - Keep the decisions in `docs/adr/`, one file for each subject. `docs/adr/README.md` is the index.

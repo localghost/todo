@@ -4,7 +4,7 @@ This folder has the decisions about TooDoo: what was decided, why, and what was 
 decision is often in a design document, so the second table links those. The designs are archived: they
 show the original thinking and can be out of date.
 
-The numbers are not in time order: records 2 to 9 were written later, on 2026-12-26. Small choices
+The numbers are not in time order: records 2 to 12 were written later, on 2026-12-26. Small choices
 about the look are only in the commits and on the design canvas.
 
 ## Records
@@ -20,6 +20,9 @@ about the look are only in the commits and on the design canvas.
 | [7](0007-typed-due-date.md) | A due date at the end of the text, after "due" or "@" | 2026-10-31 |
 | [8](0008-labels-page.md) | The Labels page is back | 2026-10-29 |
 | [9](0009-undo-and-clear-done.md) | Undo after one delete, a question before many | 2026-10-30 |
+| [10](0010-time-zone-of-the-browser.md) | Due dates use the time zone of the browser | 2026-10-02 |
+| [11](0011-hide-done-per-user.md) | "Hide done" is a setting of the user | 2026-10-02 |
+| [12](0012-settings-file.md) | The settings are in `config.yaml`, and the shortest password has 8 characters | 2026-10-02 |
 
 ## Decisions in design documents
 
