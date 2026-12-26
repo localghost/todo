@@ -93,6 +93,7 @@ abstract class Screens {
         override val state = MutableStateFlow(state)
         override val username = "zbyszek"
         override val server = "https://toodoo.fly.dev"
+        override val local = false
         override fun exactReminders() = true
         override fun messageShown() {}
         override fun refresh() {}
@@ -121,6 +122,7 @@ abstract class Screens {
         override fun setSortDue(on: Boolean) {}
         override fun clearDone() {}
         override fun logOut() {}
+        override fun leaveLocal() {}
     }
 
     protected fun snap(dark: Boolean = false, device: DeviceConfig? = null, content: @Composable () -> Unit) {

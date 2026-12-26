@@ -8,16 +8,19 @@ import com.codeleet.toodoo.api.Item
 import com.codeleet.toodoo.api.ItemList
 import com.codeleet.toodoo.api.Label
 import com.codeleet.toodoo.api.OfflineException
-import com.codeleet.toodoo.data.Session
+import com.codeleet.toodoo.data.Mode
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class ListState(
     val list: ItemList? = null,
@@ -41,15 +44,19 @@ data class ListState(
 data class Pending(val item: Item, val delete: Boolean)
 
 /**
- * The list screen. Every change is sent to the server and the list is loaded
- * again after it, so the order (by hand or by due date), counts and "hide
- * done" are always the server's.
+ * The list screen. Every change goes to the server, or without an account to
+ * the list on the phone, and the list is loaded again after it. So the order
+ * (by hand or by due date), counts and "hide done" are always those of the
+ * source.
  */
 /** What the list screen shows and does; [ListViewModel] in the app, a fake in the screenshot tests. */
 interface ListActions {
     val state: StateFlow<ListState>
     val username: String
     val server: String
+
+    /** Without an account: the list is only on this phone. */
+    val local: Boolean
     fun exactReminders(): Boolean
     fun messageShown()
     fun refresh()
@@ -78,14 +85,19 @@ interface ListActions {
     fun setSortDue(on: Boolean)
     fun clearDone()
     fun logOut()
+
+    /** Ends the use without an account; the list stays on the phone. */
+    fun leaveLocal()
 }
 
-class ListViewModel(private val app: TooDooApp, private val session: Session) : ViewModel(), ListActions {
-    private val api = app.api(session)
+class ListViewModel(private val app: TooDooApp, mode: Mode) : ViewModel(), ListActions {
+    private val source = requireNotNull(app.source(mode))
+    private val session = (mode as? Mode.Account)?.session // null without an account
     private val _state = MutableStateFlow(ListState())
     override val state: StateFlow<ListState> = _state
-    override val username get() = session.username
-    override val server get() = session.server
+    override val username get() = session?.username.orEmpty()
+    override val server get() = session?.server.orEmpty()
+    override val local get() = session == null
 
     /** Whether reminders ring on time (Android 12+ asks the user for exact alarms). */
     override fun exactReminders() = app.reminders.exact()
@@ -116,7 +128,7 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
                 if (_state.value.today) refresh()
             }
         }
-        app.reminders.startBackgroundLoads()
+        if (!local) app.reminders.startBackgroundLoads()
     }
 
     override fun refresh() {
@@ -128,8 +140,8 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
         try {
             val filter = _state.value.filter
             val today = _state.value.today
-            app.reminders.sendSnoozes(api) // snoozes made without a connection
-            val list = api.items(filter?.id, today)
+            if (!local) app.reminders.sendSnoozes(source) // snoozes made without a connection
+            val list = source.items(filter?.id, today)
             val pending = _state.value.pending
             _state.update { s ->
                 // The view changed during the request: the load of the new view sets the list.
@@ -143,7 +155,12 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
             }
             loadedDay = LocalDate.now(phoneZone())
             // Only the whole list can set the alarms and be the saved list.
-            if (filter == null && !today) {
+            if (local) {
+                app.reminders.sync(source.items().items)
+                if (app.local.takeDamaged()) {
+                    _state.update { it.copy(message = "The saved list could not be read. The app kept a copy and started a new list.") }
+                }
+            } else if (filter == null && !today) {
                 app.cache.save(list)
                 app.reminders.sync(list.items)
             } else {
@@ -158,7 +175,7 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
 
     /** Shows the saved list in the current view, if the screen has no list yet. */
     private suspend fun showSaved() {
-        if (_state.value.list != null) return
+        if (local || _state.value.list != null) return
         val saved = app.cache.load() ?: return
         _state.update {
             if (it.list != null) it
@@ -177,7 +194,7 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
             return false
         }
         return try {
-            api.addItem(text, labels, dueDate, dueTime)
+            source.addItem(text, labels, dueDate, dueTime)
             reload()
             // In the Today view an item for a later day does not show, so say where it went.
             if (_state.value.today && dueDate != null) {
@@ -212,7 +229,11 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
         val item = pending.item
         if (pending.delete && _state.value.sheet?.id == item.id) closeSheet()
         _state.update { if (it.pending == pending) it.copy(pending = null) else it }
-        change { if (pending.delete) api.deleteItem(item.id) else api.setDone(item.id, !item.done) }
+        change { send(pending) }
+    }
+
+    private suspend fun send(p: Pending) {
+        if (p.delete) source.deleteItem(p.item.id) else source.setDone(p.item.id, !p.item.done)
     }
 
     override fun gestureHintSeen() {
@@ -248,7 +269,7 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
     override fun loadLabels() {
         viewModelScope.launch {
             try {
-                val labels = api.labels()
+                val labels = source.labels()
                 _state.update { it.copy(labels = labels) }
             } catch (e: Exception) {
                 fail(e)
@@ -261,10 +282,10 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
     override fun closeSheet() = _state.update { it.copy(sheet = null) }
 
     /** Saves a new text. Returns false if the server refused it. */
-    suspend fun setText(item: Item, text: String): Boolean = itemChange { api.setText(item.id, text) }
+    suspend fun setText(item: Item, text: String): Boolean = itemChange { source.setText(item.id, text) }
 
     /** Sets the due date and time ("" for all day); both "" clear it. */
-    suspend fun setDue(item: Item, date: String, time: String): Boolean = itemChange { api.setDue(item.id, date, time) }
+    suspend fun setDue(item: Item, date: String, time: String): Boolean = itemChange { source.setDue(item.id, date, time) }
 
     /** Saves the item sheet: a new text and a new due date (date, time), each null if unchanged. */
     override suspend fun save(item: Item, text: String?, due: Pair<String, String>?): Boolean {
@@ -273,30 +294,30 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
         return true
     }
 
-    override fun postpone(item: Item, minutes: Int) = launchItemChange { api.postpone(item.id, minutes) }
+    override fun postpone(item: Item, minutes: Int) = launchItemChange { source.postpone(item.id, minutes) }
 
-    override fun addLabel(item: Item, name: String) = launchItemChange { api.addLabel(item.id, name) }
+    override fun addLabel(item: Item, name: String) = launchItemChange { source.addLabel(item.id, name) }
 
-    override fun removeLabel(item: Item, label: Label) = launchItemChange { api.removeLabel(item.id, label.id) }
+    override fun removeLabel(item: Item, label: Label) = launchItemChange { source.removeLabel(item.id, label.id) }
 
     /** Makes a label with no items (the label list from the top bar). */
     override fun createLabel(name: String) = change {
-        api.createLabel(name)
-        val labels = api.labels()
+        source.createLabel(name)
+        val labels = source.labels()
         _state.update { it.copy(labels = labels) }
     }
 
     override fun setLabelColor(label: Label, color: String) = change {
-        api.setLabelColor(label.id, color)
-        val labels = api.labels()
+        source.setLabelColor(label.id, color)
+        val labels = source.labels()
         _state.update { s ->
             s.copy(labels = labels, filter = s.filter?.let { f -> labels.find { it.id == f.id } ?: f })
         }
     }
 
     override fun deleteLabel(label: Label) = change {
-        api.deleteLabel(label.id)
-        val labels = api.labels()
+        source.deleteLabel(label.id)
+        val labels = source.labels()
         _state.update { s ->
             s.copy(
                 labels = labels,
@@ -317,26 +338,36 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
         val at = order.indexOf(id)
         val after = order.subList(0, at.coerceAtLeast(0)).lastOrNull { byId[it]?.overdue == false } ?: 0L
         _state.update { s -> s.copy(list = s.list?.copy(items = order.mapNotNull { byId[it] })) }
-        change { api.move(id, after) }
+        change { source.move(id, after) }
     }
 
-    override fun setHideDone(hide: Boolean) = change { api.setHideDone(hide) }
+    override fun setHideDone(hide: Boolean) = change { source.setHideDone(hide) }
 
     /** The button shows the new order at once; the list then comes in that order. */
     override fun setSortDue(on: Boolean) {
         _state.update { s -> s.copy(list = s.list?.copy(sortDue = on)) }
-        change { api.setSortDue(on) }
+        change { source.setSortDue(on) }
     }
 
     override fun clearDone() = change {
-        val n = api.clearDone(_state.value.filter?.id, _state.value.today)
+        val n = source.clearDone(_state.value.filter?.id, _state.value.today)
         _state.update { it.copy(message = if (n == 1) "1 done item deleted." else "$n done items deleted.") }
     }
 
     override fun logOut() {
         viewModelScope.launch {
-            runCatching { api.logout() }
+            session?.let { runCatching { app.api(it).logout() } }
             endSession()
+        }
+    }
+
+    override fun leaveLocal() {
+        viewModelScope.launch {
+            // Undo is still possible for this change, but the list goes off the screen: save it now.
+            val pending = _state.value.pending
+            _state.update { it.copy(pending = null) }
+            if (pending != null) runCatching { send(pending) }
+            end { app.sessions.leaveLocal() }
         }
     }
 
@@ -381,10 +412,22 @@ class ListViewModel(private val app: TooDooApp, private val session: Session) : 
     }
 
     /** Logs out on the phone; the screen changes to the log-in. */
-    private suspend fun endSession() {
+    private suspend fun endSession() = end {
         app.cache.clear()
-        app.reminders.clear()
         app.sessions.clear()
+    }
+
+    /**
+     * Stops this list for good, then runs [leave]. Android keeps the view
+     * model after its screen is gone, and its load at midnight would set the
+     * alarms of this list again.
+     */
+    private suspend fun end(leave: suspend () -> Unit) {
+        viewModelScope.cancel()
+        withContext(NonCancellable) {
+            app.reminders.clear()
+            leave()
+        }
     }
 }
 

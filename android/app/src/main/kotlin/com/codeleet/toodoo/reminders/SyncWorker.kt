@@ -17,6 +17,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             val api = app.api(session)
             app.reminders.sendSnoozes(api)
             val list = api.items()
+            // The user logged out during the load: these items must not set alarms.
+            if (app.sessions.session.first()?.token != session.token) return Result.success()
             app.cache.save(list)
             app.reminders.sync(list.items)
             Result.success()

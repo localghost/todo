@@ -30,7 +30,8 @@ import kotlinx.coroutines.launch
 /**
  * Shows a reminder when an alarm goes off, quietly or like an alarm (spec
  * 2026-11-29), and runs its buttons "Done" and the quick snooze. The
- * buttons call the server without opening the app; "Snooze…" opens
+ * buttons change the list (on the server, or on the phone without an account)
+ * without opening the app; "Snooze…" opens
  * [SnoozeActivity].
  *
  * A loud reminder loops its sound (FLAG_INSISTENT). At the end of "Ring
@@ -192,8 +193,8 @@ class ReminderReceiver : BroadcastReceiver() {
 
         private suspend fun setDone(app: TooDooApp, id: Long) {
             try {
-                val session = app.sessions.session.first() ?: return
-                app.reminders.update(app.api(session).setDone(id, true))
+                val source = app.source(app.sessions.mode.first()) ?: return
+                app.reminders.update(source.setDone(id, true))
             } catch (e: ApiException) {
                 if (e.loggedOut) app.reminders.clear()
             } catch (e: Exception) {
@@ -202,16 +203,15 @@ class ReminderReceiver : BroadcastReceiver() {
         }
 
         /**
-         * Snoozes item [id] on the server. Without a connection the snooze is
+         * Snoozes item [id] in the list. With an account but without a connection the snooze is
          * set on the phone and sent at the next load (spec section 4).
          */
         suspend fun snooze(app: TooDooApp, alarm: Alarm?, id: Long, action: SnoozeAction) {
             try {
-                val session = app.sessions.session.first() ?: return
-                val api = app.api(session)
+                val source = app.source(app.sessions.mode.first()) ?: return
                 val item = when (action) {
-                    is SnoozeAction.Postpone -> api.postpone(id, action.minutes)
-                    is SnoozeAction.SetDue -> api.setDue(id, action.date.toString(), action.time)
+                    is SnoozeAction.Postpone -> source.postpone(id, action.minutes)
+                    is SnoozeAction.SetDue -> source.setDue(id, action.date.toString(), action.time)
                 }
                 app.reminders.update(item)
             } catch (e: OfflineException) {
