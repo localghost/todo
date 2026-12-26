@@ -81,3 +81,26 @@ the user deletes the items or uninstalls the app.
 ### 9. A damaged file is kept (proposed)
 
 If the app cannot read the file, it renames it, starts an empty list and tells the user.
+
+## Smaller decisions
+
+Claude made these during the design and the work. The owner can change each of them.
+
+| | Decision | Why |
+|---|---|---|
+| a | If the user changes the mode, open reminders close. | "Done" on an old reminder could change an item with the same id in the other list. |
+| b | If the user leaves local mode while "Undo" shows, the app saves that change first. | The change would be lost. |
+| c | When the user leaves a list, its view model stops for good. A new start gets a new one. | Android keeps old view models. A load at midnight would set the alarms of the old list again. |
+| d | A background load checks that the user is still logged in before it sets alarms. | The user can log out and start local mode during the load. |
+| e | If the phone holds a session and local mode, local mode wins. | Then the app sends nothing. |
+| f | Item and label ids are never used twice, also after a delete. | Reminders know an item by its id. |
+| g | After a log-out, and after "Go to log-in", the app shows the log-in form and not the start screen. | The user has just asked for it, or had an account. The back arrow opens the start screen. |
+| h | Local errors are `ApiException` with the status, code and text of the server. | The screens need only one kind of error. |
+| i | Label names ignore upper and lower case for all letters. The server does this only for a to z, so there "Żabka" and "żabka" can be two labels. | It is what a user expects. |
+| j | "Sort by due date", "hide done" and the limits are the same as with an account. | The app behaves the same in both modes. |
+
+## Not decided
+
+- Search, repeat and notes in the Android app (#10, #11). They must work in both modes.
+- The date of the release, and the texts for Google Play. The data safety form still lists the data
+  of the account mode.
