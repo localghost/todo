@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 
 	"go.yaml.in/yaml/v3"
@@ -16,7 +17,13 @@ import (
 // Config holds the settings from config.yaml.
 type Config struct {
 	Password Password `yaml:"password"`
+	// GuideURL is the address of the user guide: the Help links go there,
+	// and /guide redirects there. Empty means no links and no redirect.
+	GuideURL string `yaml:"guide_url"`
 }
+
+// DefaultGuideURL is the user guide on GitHub Pages (ADR 13).
+const DefaultGuideURL = "https://localghost.github.io/todo/"
 
 // Password holds the password rules.
 type Password struct {
@@ -26,7 +33,7 @@ type Password struct {
 
 // Default returns the settings used when config.yaml sets nothing.
 func Default() Config {
-	return Config{Password: Password{MinLength: auth.DefaultMinPasswordChars}}
+	return Config{Password: Password{MinLength: auth.DefaultMinPasswordChars}, GuideURL: DefaultGuideURL}
 }
 
 // Load reads the settings from path and reports whether the file was read.
@@ -68,6 +75,9 @@ func load(path string, allowMissing bool) (Config, error) {
 	if err := checkMinLength(data); err != nil {
 		return cfg, fmt.Errorf("config %s: %w", path, err)
 	}
+	if err := checkGuideURL(data, cfg.GuideURL); err != nil {
+		return cfg, fmt.Errorf("config %s: %w", path, err)
+	}
 	if n := cfg.Password.MinLength; n < 1 || n > auth.MaxPasswordChars {
 		return cfg, fmt.Errorf("config %s: password.min_length must be between 1 and %d, got %d", path, auth.MaxPasswordChars, n)
 	}
@@ -97,6 +107,26 @@ func checkMinLength(data []byte) error {
 	default:
 		return fmt.Errorf("line %d: password.min_length must be a whole number, got %q", v.Line, v.Value)
 	}
+}
+
+// checkGuideURL reports a guide_url that has no value (the decoder would keep
+// the default; "" turns the guide links off) or that is not an http or https
+// address.
+func checkGuideURL(data []byte, value string) error {
+	var doc yaml.Node
+	if err := yaml.Unmarshal(data, &doc); err != nil || len(doc.Content) == 0 {
+		return err
+	}
+	if v := mapValue(doc.Content[0], "guide_url"); v != nil && v.Tag == "!!null" {
+		return fmt.Errorf(`line %d: guide_url has no value; write "" for no user guide`, v.Line)
+	}
+	if value == "" {
+		return nil
+	}
+	if u, err := url.Parse(value); err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+		return fmt.Errorf("guide_url must be an http or https address, got %q", value)
+	}
+	return nil
 }
 
 // mapValue returns the value of key in the mapping node m, or nil.

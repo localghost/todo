@@ -17,7 +17,7 @@
 </head>
 <body>
 <main class="account-wrap labels-wrap">
-<div class="account-top"><span><a href="/">← Back to my list</a> · <a href="/guide">User guide</a></span> <form method="post" action="/logout" class="inline-form"><button type="submit" class="link-button">Log out</button></form></div>
+<div class="account-top"><span><a href="/">← Back to my list</a>{{with guideURL}} · <a href="{{.}}">User guide</a>{{end}}</span> <form method="post" action="/logout" class="inline-form"><button type="submit" class="link-button">Log out</button></form></div>
 <h1>Labels</h1>
 {{template "labels-section" .}}
 </main>

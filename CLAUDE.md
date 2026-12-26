@@ -11,10 +11,15 @@
 
 ## User guide
 
-- The app serves `docs/user-guide.md` at `/guide`. When a change adds, removes, or changes a
-  feature that a user can see, update the guide in the same branch, before the merge.
-- If the change alters a screen that a guide screenshot shows, run `mise run guide:shots` and
-  commit the new images in `docs/guide-images/`. Do not edit the images by hand.
+- The user guide is in `docs/guide/` (web pages in `web/`, the Android page in `android/`). It is
+  a site on GitHub Pages, built with Zensical (`zensical.toml`, ADR 13). When a change adds,
+  removes, or changes a feature that a user can see, update the guide in the same branch, before
+  the merge. Run `mise run guide:build`: it stops on a broken link or image.
+- If the change alters a screen that a guide screenshot shows, run `mise run guide:shots` (web,
+  into `docs/guide/images/`) or `mise run android:shots` (into `docs/guide/android/images/`) and
+  commit the new images. Do not edit the images by hand.
+- The guide goes live only with a web deploy (tag `web-*`, pushed by `mise run fly:deploy`) or an
+  Android release (tag `android-v*`, pushed by `play-release`), not with a merge.
 
 ## Order of the work
 

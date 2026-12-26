@@ -38,7 +38,7 @@ If the line shows a Fly address, all users share one login limit. Stop and repor
 
 | Task | Command |
 |------|---------|
-| Deploy a new version | `mise run fly:deploy` |
+| Deploy a new version (and publish the web part of the user guide) | `mise run fly:deploy` |
 | Show the logs | `mise run fly:logs` |
 | Show the machine state | `mise run fly:status` |
 
@@ -98,8 +98,11 @@ A volume can grow, but it cannot shrink.
 
 ## 9. Settings
 
-The file `config.yaml` in the repository holds the app settings. Today it has one setting:
-`password.min_length`, the shortest allowed password (default 8).
+The file `config.yaml` in the repository holds the app settings:
+
+- `password.min_length`: the shortest allowed password (default 8).
+- `guide_url`: the address of the user guide (default `https://localghost.github.io/todo/`). The
+  Help links go there, and `/guide` redirects there. `""` means no guide links.
 
 The image contains this file at `/etc/todo/config.yaml`. To change a setting:
 
@@ -109,3 +112,24 @@ The image contains this file at `/etc/todo/config.yaml`. To change a setting:
 The new minimum applies when someone signs up or changes a password. Existing passwords keep working.
 
 Before 2026-10-02 the minimum was a fixed 10. The default 8 is a weaker rule. Set `min_length: 10` or more to keep the old rule.
+
+## 10. The user guide
+
+The user guide (`docs/guide/`) is a separate site on GitHub Pages: https://localghost.github.io/todo/.
+The GitHub Actions workflow `.github/workflows/guide.yml` builds it with Zensical. It runs when one
+of these tags is pushed (ADR 13):
+
+- `web-<YYYYMMDD>-<HHMM>`: `mise run fly:deploy` pushes it after a deploy that worked. If the work
+  tree has uncommitted changes, it pushes no tag and says so, because the tag would not match what
+  is live.
+- `android-v<version>`: the `play-release` skill pushes it.
+
+The site takes the web pages from the newest `web-*` tag and `docs/guide/android/` from the newest
+`android-v*` tag. So it shows only what is deployed or released. To publish again without a
+deploy, open the workflow on GitHub and click **Run workflow**.
+
+To turn Pages on (once): in the repository, open **Settings → Pages** and set **Source** to
+**GitHub Actions**.
+
+To see the guide on your computer while you edit it: `mise run guide:serve`. To check it like the
+workflow does: `mise run guide:build`.

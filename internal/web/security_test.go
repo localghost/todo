@@ -74,7 +74,7 @@ func TestCrossSiteFormsRejected(t *testing.T) {
 // answers have no HSTS header (browsers ignore it there).
 func TestHSTSOnHTTPS(t *testing.T) {
 	env := newTestEnv(t)
-	for _, path := range []string{"/login", "/static/app.css", "/guide"} {
+	for _, path := range []string{"/login", "/static/app.css", "/privacy"} {
 		rec := do(t, env.H, "GET", path, nil, map[string]string{anonHeader: "1", "X-Forwarded-Proto": "https"})
 		if got := rec.Header().Get("Strict-Transport-Security"); got != "max-age=31536000" {
 			t.Errorf("%s over HTTPS: HSTS = %q", path, got)

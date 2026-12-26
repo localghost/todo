@@ -10,18 +10,19 @@ import (
 	"testing"
 
 	"todo/internal/todo"
+	"todo/internal/web"
 )
 
 // The Labels page (canvas page 16, board "Labels page again"): the header
 // links to it (option E1), and it lists each label with its color circle,
 // name, number of items and ×.
 func TestLabelsPage(t *testing.T) {
-	env := newTestEnv(t)
+	env := newTestEnv(t, web.WithGuideURL(testGuideURL))
 	a := addLabeled(t, env.Svc, env.User.ID, "Invoice", "work, home")
 	addLabeled(t, env.Svc, env.User.ID, "Report", "work")
 	work, home := labelID(t, a, "work"), labelID(t, a, "home")
 
-	assertContains(t, do(t, env.H, "GET", "/", nil, nil).Body.String(), `·</span> <a href="/labels">Labels</a> · <a href="/guide">Help</a>`)
+	assertContains(t, do(t, env.H, "GET", "/", nil, nil).Body.String(), `·</span> <a href="/labels">Labels</a> · <a href="`+testGuideURL+`">Help</a>`)
 
 	rec := do(t, env.H, "GET", "/labels", nil, nil)
 	if rec.Code != http.StatusOK {

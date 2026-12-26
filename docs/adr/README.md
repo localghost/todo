@@ -40,6 +40,7 @@ about the look are only in the commits and on the design canvas.
 | Android: date for a new item | [2026-11-19](../superpowers/specs/archived/2026-11-19-android-add-due-design.md) | |
 | Android: sort by due date | [2026-11-19](../superpowers/specs/archived/2026-11-19-android-sort-due-design.md) | |
 | Android: reminders like an alarm | [2026-11-29](../superpowers/specs/archived/2026-11-29-android-alarm-reminders-design.md) | |
+| User guide on GitHub Pages | [2026-12-26](../superpowers/specs/archived/2026-12-26-guide-on-github-pages-design.md) | Record 13 |
 
 ## How to add a record
 

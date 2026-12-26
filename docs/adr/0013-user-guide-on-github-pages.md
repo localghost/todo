@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-26
 - **Status:** accepted
-- **Design:** [2026-12-26-guide-on-github-pages-design.md](../superpowers/specs/2026-12-26-guide-on-github-pages-design.md)
+- **Design:** [2026-12-26-guide-on-github-pages-design.md](../superpowers/specs/archived/2026-12-26-guide-on-github-pages-design.md)
 
 ## Context
 

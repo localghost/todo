@@ -4,8 +4,7 @@ A small todo list for the browser. Everyone has their own account and their own 
 
 **Open the app: https://toodoo.fly.dev**
 
-User guide: https://toodoo.fly.dev/guide (no login needed; the text is in
-[docs/user-guide.md](docs/user-guide.md)).
+User guide: https://localghost.github.io/todo/ (the text is in [docs/guide/](docs/guide/)).
 
 Privacy policy: https://toodoo.fly.dev/privacy (the text is in
 [docs/privacy-policy.md](docs/privacy-policy.md)).
@@ -56,7 +55,11 @@ You need Go 1.27.
 
     go run ./cmd/todo
 
-Then open http://127.0.0.1:8811. Settings are in `config.yaml`. To run it on Fly.io, see
+Then open http://127.0.0.1:8811. Settings are in `config.yaml`, among them `guide_url`, the
+address of the user guide. To run it on Fly.io, see [docs/deploy.md](docs/deploy.md).
+
+The user guide is a separate site on GitHub Pages. `mise run guide:serve` shows it while you
+edit it. It is published on a web deploy and an Android release; see
 [docs/deploy.md](docs/deploy.md).
 
 To build the Android app you need Java 17 and the Android SDK; then `mise run android:build`.

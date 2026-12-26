@@ -1,7 +1,7 @@
-{{/* A page from docs/: the user guide (canvas page "2 · Main list", "user guide at /guide")
-     or the privacy policy ("privacy policy at /privacy"). It is public and has no scripts.
-     The text comes from docs/user-guide.md or docs/privacy-policy.md. */}}
-{{define "guide"}}<!doctype html>
+{{/* A page from docs/: the privacy policy (canvas page "2 · Main list", "privacy policy
+     at /privacy"). It is public and has no scripts. The text comes from docs/privacy-policy.md.
+     The user guide is a separate site (ADR 13). */}}
+{{define "doc"}}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,7 +13,7 @@
 </head>
 <body>
 <main class="guide">
-<header class="top guide-top"><p class="guide-brand">TooDoo</p>{{if .PrivacyLink}}<span><a href="/privacy">Privacy policy</a> · <a href="/">Open the app →</a></span>{{else}}<a href="/">Open the app →</a>{{end}}</header>
+<header class="top guide-top"><p class="guide-brand">TooDoo</p><a href="/">Open the app →</a></header>
 {{.Doc.Intro}}
 <nav class="guide-toc" aria-labelledby="guide-toc-title"><p id="guide-toc-title">Contents</p>
 <ol>{{range .Doc.Sections}}<li><a href="#{{.ID}}">{{.Title}}</a></li>{{end}}</ol></nav>

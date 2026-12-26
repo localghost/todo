@@ -104,12 +104,17 @@ privacy policy covers this data, not this policy.
   request to toodoo, with your IP address, and stores the server log. Fly.io makes a copy of the
   database each day and keeps each copy for 5 days. Fly.io works for us and only on our
   instructions (a "processor" in the GDPR).
-- Google (Google Fonts). The log-in, sign-up and account pages and the user guide load fonts from
+- Google (Google Fonts). The log-in, sign-up and account pages load fonts from
   fonts.googleapis.com. So your browser sends your IP address and browser details to Google. The
   legal basis is Art. 6(1)(f): our interest in a page that is easy to read. You can find more at
   https://policies.google.com/privacy
+- GitHub, Inc. (USA) hosts the user guide (GitHub Pages). When you open the guide, your browser
+  sends your IP address and browser details to GitHub, which keeps them in its logs for a short
+  time. The guide has no account, no cookies and no fonts from Google. The legal basis is
+  Art. 6(1)(f): our interest in a guide that anyone can read. You can find more at
+  https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
-Fly.io and Google are companies in the USA. So your data can go to the USA. Google takes part in the
+Fly.io, Google and GitHub are companies in the USA. So your data can go to the USA. Google takes part in the
 EU-U.S. Data Privacy Framework. The data processing terms of Fly.io use the Standard Contractual
 Clauses of the European Commission.
 

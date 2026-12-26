@@ -1,0 +1,48 @@
+# The user guide (docs/guide/), built with Zensical and published on GitHub Pages
+# by .github/workflows/guide.yml (ADR 13). Preview: `mise run guide:serve`.
+[project]
+site_name = "TooDoo user guide"
+site_url = "https://localghost.github.io/todo/"
+repo_url = "https://github.com/localghost/todo"
+docs_dir = "docs/guide"
+site_dir = "site"
+# The web pages and this menu go live with a web deploy (tag web-*); the
+# Android page with an Android release (tag android-v*).
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = "web/get-started.md" },
+  { "Items" = "web/items.md" },
+  { "Order of the items" = "web/order-of-the-items.md" },
+  { "Due dates" = "web/due-dates.md" },
+  { "Reminders" = "web/reminders.md" },
+  { "Labels" = "web/labels.md" },
+  { "On a phone" = "web/on-a-phone.md" },
+  { "Android app" = "android/index.md" },
+  { "Keys" = "web/keys.md" },
+]
+
+[project.theme]
+# System fonts: the guide loads nothing from Google (privacy policy).
+font = false
+features = ["navigation.footer", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Light mode"
+
+# Only what the guide uses. magiclink turns plain addresses into links.
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.tables]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.magiclink]
+[project.markdown_extensions.pymdownx.blocks.caption]

@@ -33,12 +33,8 @@ or released.
 ## What it looks like
 
 A static site with a side menu of the pages, a menu of the sections on the right, a search box
-(Ctrl+K), and light and dark mode. On a phone the menu folds into a button. These screenshots are
-from a test build of today's guide, split at the `##` headings:
-
-- [The Labels page](/mnt/project-files/design/guide-pages/labels-page.png)
-- [Search](/mnt/project-files/design/guide-pages/search.png)
-- [On a phone](/mnt/project-files/design/guide-pages/phone.png)
+(Ctrl+K), and light and dark mode. On a phone the menu folds into a button. The owner saw screenshots of a test build of
+today's guide, split at the `##` headings (the Labels page, search, and a phone).
 
 ## Decisions
 

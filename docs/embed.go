@@ -1,11 +1,10 @@
-// Package docs holds the user guide and the privacy policy, which the app
-// serves at /guide and /privacy.
+// Package docs holds the privacy policy, which the app serves at /privacy.
+// The user guide in guide/ is a separate site on GitHub Pages (ADR 13).
 package docs
 
 import "embed"
 
-// Guide holds user-guide.md and its screenshots in guide-images/, and
-// privacy-policy.md.
+// Privacy holds privacy-policy.md.
 //
-//go:embed user-guide.md privacy-policy.md guide-images
-var Guide embed.FS
+//go:embed privacy-policy.md
+var Privacy embed.FS

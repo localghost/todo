@@ -33,9 +33,9 @@ var staticFS embed.FS
 type server struct {
 	svc            *todo.Service
 	accounts       *auth.Service
-	guideFS        fs.FS              // user-guide.md, privacy-policy.md and guide-images/; nil means no guide
-	guide          *guideView         // rendered from guideFS in New
-	privacy        *guideView         // rendered from guideFS in New; nil if it has no privacy-policy.md
+	docsFS         fs.FS              // privacy-policy.md; nil means no privacy policy
+	privacy        *guideView         // rendered from docsFS in New; nil if it has no privacy-policy.md
+	guideURL       string             // the user guide (ADR 13); empty means no links and no redirect
 	base           *template.Template // parsed once, never executed; cloned per zone
 	views          sync.Map           // zone name → *template.Template bound to that zone
 	zones          sync.Map           // todo_tz cookie value → *time.Location
@@ -105,15 +105,8 @@ func New(svc *todo.Service, accounts *auth.Service, log *slog.Logger, opts ...Op
 		return nil, err
 	}
 	s.base = tmpl
-	if s.guideFS != nil {
-		md, err := fs.ReadFile(s.guideFS, "user-guide.md")
-		if err != nil {
-			return nil, err
-		}
-		if s.guide, err = renderGuide(md); err != nil {
-			return nil, err
-		}
-		md, err = fs.ReadFile(s.guideFS, "privacy-policy.md")
+	if s.docsFS != nil {
+		md, err := fs.ReadFile(s.docsFS, "privacy-policy.md")
 		switch {
 		case errors.Is(err, fs.ErrNotExist):
 		case err != nil:
@@ -127,8 +120,8 @@ func New(svc *todo.Service, accounts *auth.Service, log *slog.Logger, opts ...Op
 
 	mux := http.NewServeMux()
 	mux.Handle("GET /static/", noDirListing(http.FileServerFS(staticFS)))
-	mux.HandleFunc("GET /guide", s.guidePage)
-	mux.Handle("GET /guide-images/", s.guideImages())
+	mux.HandleFunc("GET /guide", s.guideRedirect)
+	mux.HandleFunc("GET /guide-images/", s.guideRedirect)
 	mux.HandleFunc("GET /privacy", s.privacyPage)
 	mux.HandleFunc("GET /login", s.loginPage)
 	mux.HandleFunc("POST /login", s.login)
@@ -256,7 +249,7 @@ func securityHeaders(next http.Handler) http.Handler {
 		}
 		switch {
 		case strings.HasPrefix(r.URL.Path, "/static/"):
-		case r.URL.Path == "/guide" || r.URL.Path == "/privacy" || strings.HasPrefix(r.URL.Path, "/guide-images/"):
+		case r.URL.Path == "/privacy":
 			h.Set("Cache-Control", "public, max-age=3600") // the same for everyone
 		default:
 			// Private data: the browser must not keep it (for example for Back after logout).
@@ -403,6 +396,7 @@ func (s *server) zoneFuncs(loc *time.Location) template.FuncMap {
 		"repeatRules":     func() []string { return todo.RepeatRules },
 		"repeatText":      todo.RepeatText,
 		"linkify":         linkify,
+		"guideURL":        func() string { return s.guideURL },
 	}
 }
 

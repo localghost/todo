@@ -1,4 +1,4 @@
-// Makes the screenshots of docs/user-guide.md. It signs up a demo user on a
+// Makes the screenshots of the user guide's web pages (docs/guide/images/). It signs up a demo user on a
 // running app, adds sample items, dates and labels, and saves one PNG per
 // state. run.sh starts the app on a temporary database first.
 //
