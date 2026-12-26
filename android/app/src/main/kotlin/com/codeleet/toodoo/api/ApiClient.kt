@@ -1,5 +1,6 @@
 package com.codeleet.toodoo.api
 
+import com.codeleet.toodoo.data.TodoSource
 import java.io.IOException
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,7 @@ private val jsonType = "application/json".toMediaType()
  * Calls the TooDoo API on [server] (for example https://toodoo.fly.dev) with
  * the log-in [token] (null before the log-in).
  */
-class ApiClient(private val http: OkHttpClient, server: String, private val token: String?) {
+class ApiClient(private val http: OkHttpClient, server: String, private val token: String?) : TodoSource {
     private val base: HttpUrl = checkServer(server) ?: throw IllegalArgumentException("bad server address")
 
     suspend fun login(username: String, password: String): LoginResult =
@@ -47,11 +48,11 @@ class ApiClient(private val http: OkHttpClient, server: String, private val toke
     }
 
     /** The list, only with the label [labelId] if given; [today]: only the items of the Today view. */
-    suspend fun items(labelId: Long? = null, today: Boolean = false): ItemList =
+    override suspend fun items(labelId: Long?, today: Boolean): ItemList =
         json.decodeFromString(call("GET", "items", query = viewQuery(labelId, today))!!)
 
     /** Adds an item; [dueDate] ("2026-11-05") makes it due that day, at [dueTime] ("10:00") or all day (""). */
-    suspend fun addItem(text: String, labels: List<String> = emptyList(), dueDate: String? = null, dueTime: String = ""): Item =
+    override suspend fun addItem(text: String, labels: List<String>, dueDate: String?, dueTime: String): Item =
         item("POST", "items", buildJsonObject {
             put("text", text)
             putJsonArray("labels") { labels.forEach { add(it) } }
@@ -59,63 +60,65 @@ class ApiClient(private val http: OkHttpClient, server: String, private val toke
             if (dueDate != null && dueTime.isNotEmpty()) put("due_time", dueTime)
         })
 
-    suspend fun setDone(id: Long, done: Boolean): Item =
+    override suspend fun setDone(id: Long, done: Boolean): Item =
         item("PATCH", "items/$id", buildJsonObject { put("done", done) })
 
-    suspend fun setText(id: Long, text: String): Item =
+    override suspend fun setText(id: Long, text: String): Item =
         item("PATCH", "items/$id", buildJsonObject { put("text", text) })
 
-    suspend fun deleteItem(id: Long) {
+    override suspend fun deleteItem(id: Long) {
         call("DELETE", "items/$id")
     }
 
-    suspend fun setHideDone(hide: Boolean): User =
-        json.decodeFromString(call("PUT", "settings", buildJsonObject { put("hide_done", hide) })!!)
+    override suspend fun setHideDone(hide: Boolean) {
+        call("PUT", "settings", buildJsonObject { put("hide_done", hide) })
+    }
 
     /** Sorts the list by due date ([on]) or by hand; the web shares the setting. */
-    suspend fun setSortDue(on: Boolean): User =
-        json.decodeFromString(call("PUT", "settings", buildJsonObject { put("sort_due", on) })!!)
+    override suspend fun setSortDue(on: Boolean) {
+        call("PUT", "settings", buildJsonObject { put("sort_due", on) })
+    }
 
-    suspend fun clearDone(labelId: Long? = null, today: Boolean = false): Int {
+    override suspend fun clearDone(labelId: Long?, today: Boolean): Int {
         val body = call("POST", "items/done/delete", query = viewQuery(labelId, today))!!
         return json.decodeFromString<Map<String, Int>>(body)["deleted"] ?: 0
     }
 
-    suspend fun item(id: Long): Item = json.decodeFromString(call("GET", "items/$id")!!)
+    override suspend fun item(id: Long): Item = json.decodeFromString(call("GET", "items/$id")!!)
 
     /** Sets the due date ("2026-10-22") and time ("14:30", "1430", or "" for all day); both "" clear it. */
-    suspend fun setDue(id: Long, date: String, time: String): Item =
+    override suspend fun setDue(id: Long, date: String, time: String): Item =
         item("PUT", "items/$id/due", buildJsonObject {
             put("date", date)
             put("time", time)
         })
 
-    suspend fun postpone(id: Long, minutes: Int): Item =
+    override suspend fun postpone(id: Long, minutes: Int): Item =
         item("POST", "items/$id/postpone", buildJsonObject { put("minutes", minutes) })
 
     /** Puts the item right after item [after] (0: first). */
-    suspend fun move(id: Long, after: Long) {
+    override suspend fun move(id: Long, after: Long) {
         call("POST", "items/$id/move", buildJsonObject { put("after", after) })
     }
 
     /** Adds the label [name] to the item, making the label if needed. */
-    suspend fun addLabel(id: Long, name: String): Item =
+    override suspend fun addLabel(id: Long, name: String): Item =
         item("POST", "items/$id/labels", buildJsonObject { put("name", name) })
 
-    suspend fun removeLabel(id: Long, labelId: Long): Item =
+    override suspend fun removeLabel(id: Long, labelId: Long): Item =
         json.decodeFromString(call("DELETE", "items/$id/labels/$labelId")!!)
 
-    suspend fun labels(): List<Label> = json.decodeFromString(call("GET", "labels")!!)
+    override suspend fun labels(): List<Label> = json.decodeFromString(call("GET", "labels")!!)
 
     /** Makes the label [name] with no items; a name that exists gives that label. */
-    suspend fun createLabel(name: String): Label =
+    override suspend fun createLabel(name: String): Label =
         json.decodeFromString(call("POST", "labels", buildJsonObject { put("name", name) })!!)
 
-    suspend fun setLabelColor(labelId: Long, color: String) {
+    override suspend fun setLabelColor(labelId: Long, color: String) {
         call("PUT", "labels/$labelId/color", buildJsonObject { put("color", color) })
     }
 
-    suspend fun deleteLabel(labelId: Long) {
+    override suspend fun deleteLabel(labelId: Long) {
         call("DELETE", "labels/$labelId")
     }
 
