@@ -71,7 +71,7 @@ add `DefaultMinPasswordChars = 8`; no behavior change yet). Copy this plan to
 **Files:** `internal/auth/rules.go`, `internal/auth/service.go`, `internal/auth/auth_test.go`,
 `internal/web/auth_handlers.go`, `internal/web/templates/auth.html`, web tests (the test env
 needs a way to pass auth options; add one to the `newTestEnv` helper), the users spec
-(`docs/superpowers/specs/2026-10-01-users-design.md`: rule "at least 10" → "configurable,
+(`docs/superpowers/specs/archived/2026-10-01-users-design.md`: rule "at least 10" → "configurable,
 default 8").
 
 - [ ] Step 1: failing tests: `ValidatePassword(x, 8)`: 7 chars → `Use at least 8 characters.`, 8 chars (multi-byte) OK, 201 → max error; `NewService` default rejects 7 and accepts 8 on SignUp; `WithMinPasswordChars(12)` rejects 11 on SignUp and on ChangePassword; web: default env shows `At least 8 characters` on `/signup` and `/account`; env with min 12 shows `At least 12 characters` on both and a sign-up with 11 characters shows `Use at least 12 characters.` Update existing tests that expect 10. Run → FAIL.

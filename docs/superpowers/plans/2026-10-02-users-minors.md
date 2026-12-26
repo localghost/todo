@@ -10,7 +10,7 @@
 
 **Execution:** Native (same as plans 1 and 2), then one whole-branch review by a fresh reviewer. Worktree `~/claude-personal/todo-worktrees/minors2`, branch `minors2`, from `main`. One commit per task (Co-Authored-By line). No push.
 
-**Spec:** `docs/superpowers/specs/2026-10-01-users-design.md` (behavior unchanged except the new message below).
+**Spec:** `docs/superpowers/specs/archived/2026-10-01-users-design.md` (behavior unchanged except the new message below).
 
 ## Global Constraints
 

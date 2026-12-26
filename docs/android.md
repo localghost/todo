@@ -2,7 +2,7 @@
 
 The Android app is in `android/`: Kotlin and Jetpack Compose, Android 8.0 (API 26) and newer.
 It talks to the server's JSON API under `/api/v1`. The design is in
-`docs/superpowers/specs/2026-10-21-android-app-design.md`.
+`docs/superpowers/specs/archived/2026-10-21-android-app-design.md`.
 
 ## 1. What you need
 
@@ -76,7 +76,7 @@ background loads and sends no snoozes: it changes the list on the phone directly
   if the app is closed.
 - On Android 12 and newer, alarms are exact only if the user allows "Alarms & reminders" for the
   app (menu: Reminders, then Allow). Otherwise Android may deliver them a few minutes late.
-- "Ring like an alarm" (spec `docs/superpowers/specs/2026-11-29-android-alarm-reminders-design.md`)
+- "Ring like an alarm" (spec `docs/superpowers/specs/archived/2026-11-29-android-alarm-reminders-design.md`)
   posts the reminder on a channel "alarms-…" with the alarm sound, `USAGE_ALARM`,
   `CATEGORY_ALARM` and `FLAG_INSISTENT`. Android does not let an app change a channel's sound or
   vibration, so a change of those settings makes a new channel and deletes the old one. "Ring

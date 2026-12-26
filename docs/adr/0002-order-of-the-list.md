@@ -18,7 +18,7 @@
    setting, so both show the same order.
 4. **In the due date order, the user cannot move items.** The server refuses a move.
 5. **In the hand order, an overdue item stays at its place** (2026-10-30). This replaces the rule of
-   the [drag order design](../superpowers/specs/2026-10-12-drag-order-design.md), where overdue
+   the [drag order design](../superpowers/specs/archived/2026-10-12-drag-order-design.md), where overdue
    items were always at the top. The due date order now does that.
 6. **The rows slide to their new places in 0.7 seconds.** First it was 0.3 seconds. The slower slide
    is easier to follow. With "reduce motion", the list changes at once.

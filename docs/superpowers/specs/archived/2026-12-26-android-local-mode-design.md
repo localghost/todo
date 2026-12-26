@@ -1,5 +1,14 @@
 # Design: use the Android app without an account (issue #21)
 
+## User stories
+
+1. As a person with private lists, I want to use the app without an account, so that nobody else gets
+   my data.
+2. As a person who is often offline, I want the list and the reminders to work without a connection, so
+   that I can always use them.
+3. As a user with an account, I want the app to work as before, so that I see the same list on the
+   phone and on the web.
+
 ## Context
 
 Some users do not want to keep sensitive or personal lists on someone else's server. They want the
@@ -147,7 +156,7 @@ today, without log-in and log-out. `ApiClient` and the new `LocalStore` implemen
 ## Steps after approval
 
 1. Make the worktree `../todo-worktrees/android-local-mode`.
-2. Save this design as `docs/superpowers/specs/2026-12-26-android-local-mode-design.md`.
+2. Save this design as `docs/superpowers/specs/archived/2026-12-26-android-local-mode-design.md`.
 3. Write the detailed implementation plan (superpowers:writing-plans) and show it to the owner.
 4. Put the screens on the canvas and wait for the owner's choice before the UI code.
 5. Build it with tests first. Commit, push and open a PR only when the owner asks.

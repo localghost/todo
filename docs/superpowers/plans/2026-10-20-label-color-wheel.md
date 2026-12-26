@@ -3,7 +3,7 @@
 **Goal:** Replace the eight fixed color dots on the labels page with a color button next to the
 name field that opens a pop-up with a color wheel; a label can have any `#rrggbb` color.
 
-**Spec:** `docs/superpowers/specs/2026-10-20-label-color-wheel-design.md`. Design: canvas "Todo app
+**Spec:** `docs/superpowers/specs/archived/2026-10-20-label-color-wheel-design.md`. Design: canvas "Todo app
 UI proposal", page "16 · Labels", board "NEW: color wheel pop-up on the labels page".
 
 ## Tasks

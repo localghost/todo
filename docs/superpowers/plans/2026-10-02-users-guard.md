@@ -10,7 +10,7 @@
 
 **Execution (chosen by the user):** Native — superpowers:executing-plans, then one whole-branch review by a fresh reviewer. One commit per task on branch `users-guard`. No push, no PR.
 
-**Spec:** `docs/superpowers/specs/2026-10-01-users-design.md` — sections 6 (sign-up spam protection, login protection, client IP behind a proxy) and 8 (admin command line), plus the matching parts of 9 and 10. Plan 1 (accounts) is on `main` (`586678b`).
+**Spec:** `docs/superpowers/specs/archived/2026-10-01-users-design.md` — sections 6 (sign-up spam protection, login protection, client IP behind a proxy) and 8 (admin command line), plus the matching parts of 9 and 10. Plan 1 (accounts) is on `main` (`586678b`).
 
 ## Global Constraints
 
@@ -981,7 +981,7 @@ git commit -m "feat: sign-up spam protection (signed token, honeypot, proof of w
 ### Task 3: Login limits and `-trust-proxy`
 
 **Files:**
-- Modify: `internal/web/auth_handlers.go` (`login`), `cmd/todo/main.go`, `docs/superpowers/specs/2026-10-01-users-design.md` (section 6, client IP)
+- Modify: `internal/web/auth_handlers.go` (`login`), `cmd/todo/main.go`, `docs/superpowers/specs/archived/2026-10-01-users-design.md` (section 6, client IP)
 - Test: `internal/web/login_guard_test.go` (new)
 
 **Interfaces:**
@@ -1168,7 +1168,7 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 
 and `web.New(…, web.WithSigningKey(key), web.WithTrustProxy(*trustProxy))`.
 
-- [ ] **Step 5: Spec note** — in `docs/superpowers/specs/2026-10-01-users-design.md`, section 6 "Client IP behind a proxy", append:
+- [ ] **Step 5: Spec note** — in `docs/superpowers/specs/archived/2026-10-01-users-design.md`, section 6 "Client IP behind a proxy", append:
 
 ```markdown
 The proxy must also pass the original `Host` header (Caddy and nginx `proxy_set_header Host $host` do this). `http.CrossOriginProtection` compares `Origin` with `Host` when a browser sends no `Sec-Fetch-Site`, so a changed `Host` would reject correct form posts.

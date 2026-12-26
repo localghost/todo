@@ -3,7 +3,7 @@
 - **Date:** 2026-12-26. Last change: 2026-12-26.
 - **Status:** accepted
 - **Issue:** [#21](https://github.com/localghost/todo/issues/21)
-- **Design:** [2026-12-26-android-local-mode-design.md](../superpowers/specs/2026-12-26-android-local-mode-design.md)
+- **Design:** [2026-12-26-android-local-mode-design.md](../superpowers/specs/archived/2026-12-26-android-local-mode-design.md)
 
 ## Context
 
@@ -55,7 +55,7 @@ start. Export is issue #2.
 ### 6. Two protections against network use (proposed)
 
 - The local store has no network client.
-- The shared network client refuses every request in local mode. A later mistake in the code then
+- The shared network client stops running requests when local mode starts, and refuses every new one. A later mistake in the code then
   still cannot send data.
 
 Links such as the privacy policy open in the browser, and only after a tap.
@@ -80,7 +80,8 @@ the user deletes the items or uninstalls the app.
 
 ### 9. A damaged file is kept (proposed)
 
-If the app cannot read the file, it renames it, starts an empty list and tells the user.
+If the app cannot read the file, it renames it, starts an empty list and tells the user. If the
+phone only fails to read the file, the file stays in its place and the user can try again.
 
 ## Smaller decisions
 

@@ -20,4 +20,4 @@
 
 On Android the words are blue and underlined, because Compose cannot draw a dotted line there. The
 app also has a "Date" chip with quick choices, see the
-[design](../superpowers/specs/2026-11-19-android-add-due-design.md).
+[design](../superpowers/specs/archived/2026-11-19-android-add-due-design.md).

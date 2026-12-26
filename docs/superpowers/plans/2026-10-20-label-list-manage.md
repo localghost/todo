@@ -13,7 +13,7 @@ recolors the chips itself. The wheel code moves from `labels.js` to `wheel.js`.
 
 **Tech Stack:** Go 1.27 (`net/http`, `html/template`), SQLite, htmx 2, plain JavaScript.
 
-**Spec:** `docs/superpowers/specs/2026-10-20-label-list-manage-design.md`. Design: canvas "Todo app
+**Spec:** `docs/superpowers/specs/archived/2026-10-20-label-list-manage-design.md`. Design: canvas "Todo app
 UI proposal", page "16 · Labels", board "NEW: label list – several labels, color wheel, × deletes
 (no Labels page)".
 
@@ -1334,10 +1334,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `README.md` ("What it does")
-- Modify: `docs/superpowers/specs/2026-10-14-labels-design.md`,
-  `docs/superpowers/specs/2026-10-20-label-color-wheel-design.md`,
-  `docs/superpowers/specs/2026-10-14-label-plus-design.md` (status lines)
-- Modify: `docs/superpowers/specs/2026-10-20-label-list-manage-design.md` (status: built)
+- Modify: `docs/superpowers/specs/archived/2026-10-14-labels-design.md`,
+  `docs/superpowers/specs/archived/2026-10-20-label-color-wheel-design.md`,
+  `docs/superpowers/specs/archived/2026-10-14-label-plus-design.md` (status lines)
+- Modify: `docs/superpowers/specs/archived/2026-10-20-label-list-manage-design.md` (status: built)
 
 - [ ] **Step 1: README.** Replace the labels bullet with:
 

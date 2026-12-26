@@ -8,7 +8,7 @@
 ## Context
 
 On 2026-10-20 the Labels page was removed, and the label list of an item did everything. See the
-[design of the label list](../superpowers/specs/2026-10-20-label-list-manage-design.md). On
+[design of the label list](../superpowers/specs/archived/2026-10-20-label-list-manage-design.md). On
 2026-10-29 the page came back.
 
 ## Decisions

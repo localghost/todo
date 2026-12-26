@@ -392,6 +392,8 @@ There is also an app for Android phones (Android 8.0 and newer). You can use it 
 - **With an account:** the app shows the same list as the web, so a change on the phone shows in the
   browser and the other way round.
 
+This is how the app works:
+
 - **Install:** get the app from Google Play:
   https://play.google.com/store/apps/details?id=com.codeleet.toodoo
 - **Log in:** on the start screen, tap **Log in or sign up**. Then type your username and password. You stay logged in while you open the app at

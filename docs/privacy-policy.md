@@ -71,6 +71,8 @@ If you choose "Use without an account" in the Android app:
 - There is no backup. If you uninstall the app or lose the phone, the list is gone.
 - If you change to an account, the app does not copy this list to the account. The list stays on your
   phone until you delete its items or uninstall the app.
+- If the app cannot read the file of your list, it keeps a copy of the file on your phone. Only
+  uninstalling the app deletes this copy.
 
 A tap on "Privacy policy" opens this page in your browser. Your browser then connects to our server.
 

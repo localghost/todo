@@ -8,7 +8,7 @@
 
 **Tech Stack:** Go 1.27.1, `modernc.org/sqlite` v1.60.1, `golang.org/x/crypto/argon2` (new, latest), htmx 2.0.11, `html/template`.
 
-**Spec:** `docs/superpowers/specs/2026-10-01-users-design.md` (commit `8bb634b`). This plan covers spec sections 3, 4, 5, 6 (cross-site protection, headers, CSP and the htmx changes), 7, 9, and the matching parts of 10. **Not in this plan (plan 2):** sign-up spam checks, login limits, `-trust-proxy`, admin command line. UI reference: canvas page "13 · Accounts", https://claude.ai/artifact/7mnRhC4Jd8jbnbAhjN7Woq
+**Spec:** `docs/superpowers/specs/archived/2026-10-01-users-design.md` (commit `8bb634b`). This plan covers spec sections 3, 4, 5, 6 (cross-site protection, headers, CSP and the htmx changes), 7, 9, and the matching parts of 10. **Not in this plan (plan 2):** sign-up spam checks, login limits, `-trust-proxy`, admin command line. UI reference: canvas page "13 · Accounts", https://claude.ai/artifact/7mnRhC4Jd8jbnbAhjN7Woq
 
 ## Global Constraints
 

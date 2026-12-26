@@ -8,7 +8,7 @@
 
 **Tech Stack:** Go 1.27, `net/http`, `html/template`, SQLite (`modernc.org/sqlite`), htmx 2.0.11, SortableJS 1.15.6 (vendored), Node (only for the script test, which skips without Node).
 
-**Spec:** `docs/superpowers/specs/2026-10-12-drag-order-design.md`
+**Spec:** `docs/superpowers/specs/archived/2026-10-12-drag-order-design.md`
 
 **Worktree:** `/home/kostrzewa/claude-personal/todo-worktrees/drag-order`, branch `drag-order`. Run every command from this directory.
 
@@ -1101,8 +1101,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `README.md` ("What it does")
-- Modify: `docs/superpowers/specs/2026-10-01-todo-app-design.md` (order rules, section 10)
-- Modify: `docs/superpowers/specs/2026-10-12-drag-order-design.md` (three small fixes, see Step 3)
+- Modify: `docs/superpowers/specs/archived/2026-10-01-todo-app-design.md` (order rules, section 10)
+- Modify: `docs/superpowers/specs/archived/2026-10-12-drag-order-design.md` (three small fixes, see Step 3)
 
 **Interfaces:**
 - Consumes: the finished feature from Tasks 1–4.
@@ -1120,7 +1120,7 @@ In `README.md`, "What it does", add a line after "Overdue items move to the top 
 
 - [ ] **Step 2: Update the first spec**
 
-In `docs/superpowers/specs/2026-10-01-todo-app-design.md`, after the "Since 2026-10-02: overdue open items come first…" line in the order rules, add:
+In `docs/superpowers/specs/archived/2026-10-01-todo-app-design.md`, after the "Since 2026-10-02: overdue open items come first…" line in the order rules, add:
 
 ```markdown
 - Since 2026-10-12: the user can drag items to change the order. A move renumbers the user's `position` values. See `2026-10-12-drag-order-design.md`.
@@ -1130,7 +1130,7 @@ In section 10, item 3, add at the end: "Done on 2026-10-12, see `2026-10-12-drag
 
 - [ ] **Step 3: Make the drag spec match the code**
 
-In `docs/superpowers/specs/2026-10-12-drag-order-design.md`:
+In `docs/superpowers/specs/archived/2026-10-12-drag-order-design.md`:
 
 1. Section 4, "Browser": the code is in a new file `static/order.js`, not in a new section 13 of `app.js`. `order.js` loads after `app.js`. In `page.html`, `Sortable.min.js` loads before `app.js`.
 2. Section 5, point 5: SortableJS has no Escape key to cancel a drag. The text becomes: "A drop at the start place sends no request."
@@ -1157,7 +1157,7 @@ Expected: all PASS, no vet output.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add README.md docs/superpowers/specs/2026-10-01-todo-app-design.md docs/superpowers/specs/2026-10-12-drag-order-design.md
+git add README.md docs/superpowers/specs/archived/2026-10-01-todo-app-design.md docs/superpowers/specs/archived/2026-10-12-drag-order-design.md
 git commit -m "docs: drag-and-drop order in the README and the specs
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

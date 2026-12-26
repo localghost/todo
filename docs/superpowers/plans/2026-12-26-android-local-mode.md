@@ -8,7 +8,7 @@
 
 **Tech Stack:** Kotlin, Jetpack Compose, kotlinx.serialization, DataStore, OkHttp, JUnit 4, MockWebServer, Paparazzi. No new library.
 
-**Spec:** `docs/superpowers/specs/2026-12-26-android-local-mode-design.md`
+**Spec:** `docs/superpowers/specs/archived/2026-12-26-android-local-mode-design.md`
 
 ## Global Constraints
 
