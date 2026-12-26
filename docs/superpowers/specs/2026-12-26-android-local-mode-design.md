@@ -17,6 +17,8 @@ reaches a server.
 
 ## Decisions
 
+The reasons and the options not chosen are in `docs/adr/0001-android-without-an-account.md`.
+
 Decided by the owner:
 
 - One app with two modes. A separate app without the internet permission is too much release work for now.
@@ -43,13 +45,14 @@ Not included: search, repeat and notes. The Android app does not have them yet (
 
 ## What the user sees
 
-Start screen (the log-in part does not change):
+The start screen promotes the use without an account, or shows both ways as equal (owner's decision,
+2026-12-26). The log-in form is on a second screen. One of these is still to choose on the canvas:
 
-    [ Log in ]
-    ------------ or ------------
-    [ Use without an account ]
-    Your list stays on this phone.
-    The app makes no internet connection.
+- **E3 (recommended):** "Use without an account" is the main button. "Log in or sign up" is the
+  second button.
+- **E2:** two equal cards, "Without an account" first and "With an account" second.
+
+Both show the text "Your list stays on this phone. The app makes no internet connection."
 
 A tap on "Use without an account" opens a dialog:
 

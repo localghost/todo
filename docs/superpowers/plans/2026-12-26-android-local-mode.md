@@ -256,7 +256,7 @@ There are no unit tests for these Android classes today. The existing tests and 
 ### Task 5: The design on the canvas (the owner decides)
 
 - [ ] **Step 1:** Read the live canvas "Todo app UI proposal" (https://claude.ai/artifact/7mnRhC4Jd8jbnbAhjN7Woq). Add artboards on the existing page of the Android app. Do not add a page.
-- [ ] **Step 2:** Show the start screen (light, dark, small phone), the start dialog, the list with "on this phone", the open menu, and the leave dialog. Use the texts of the spec. Give 2 options for the place of "Use without an account".
+- [ ] **Step 2:** Show the start screen (light, dark, small phone), the start dialog, the list with "on this phone", the open menu, and the leave dialog. Use the texts of the spec. Give 2 options for the start screen. The use without an account comes first, or both ways are equal (ADR 1, decision 3).
 - [ ] **Step 3:** Stop and ask the owner to choose. If a text changes, update the spec.
 
 ### Task 6: The screens
@@ -268,7 +268,7 @@ There are no unit tests for these Android classes today. The existing tests and 
 - Consumes: `SessionStore.startLocal`, `ListActions.local`, `ListActions.leaveLocal`
 - Produces: `fun startLocal()` in `LoginActions`
 
-- [ ] **Step 1: Write the screenshot tests** `login` (changed), `loginLocalDialog`, `listLocal`, `listLocalMenu`, `leaveLocalDialog`. If Paparazzi cannot show a menu or dialog, move its content to its own composable and render that.
+- [ ] **Step 1: Write the screenshot tests** `start`, `startLocalDialog`, `login` (now the second screen, with a back arrow), `listLocal`, `listLocalMenu`, `leaveLocalDialog`. If Paparazzi cannot show a menu or dialog, move its content to its own composable and render that.
 - [ ] **Step 2: Build the chosen design.** In local mode, the menu has no "Account (web)" and no "Log out". It has "Use with an account…".
 - [ ] **Step 3: Run `./gradlew recordPaparazziDebug` in `android/`.** Compare the new images with the canvas. The other images do not change.
 - [ ] **Step 4: Run `mise run android:test`.** Expected: PASS.
@@ -277,13 +277,13 @@ There are no unit tests for these Android classes today. The existing tests and 
 
 **Files:**
 - Modify: `docs/privacy-policy.md`, `docs/user-guide.md`, `docs/android.md`, `README.md`, `mise.toml` (`android:shots`)
-- Create: `docs/guide-images/android-login.png`, `docs/guide-images/android-listLocal.png` (made by the task)
+- Create: `docs/guide-images/android-start.png`, `docs/guide-images/android-listLocal.png` (made by the task)
 
 - [ ] **Step 1: Privacy policy:** in local mode the app sends nothing, and the list is only on the phone until the user uninstalls the app. The items stay on the phone after the user leaves local mode. Set the date at the top to the day of the merge.
 - [ ] **Step 2: User guide:** a part "Use the app without an account" with the start, what stays on the phone, the data loss, how to leave, and that reminders stop then.
 - [ ] **Step 3: `docs/android.md`:** the two modes, `local.json`, the damaged copy, the guard. In section 5, say that background loads are only for account mode.
-- [ ] **Step 4: `README.md`:** one sentence in the Android point.
-- [ ] **Step 5:** Add `login` and `listLocal` to the list in `android:shots`, and run `mise run android:shots`.
+- [ ] **Step 4: `README.md`:** one sentence in the Android point. Update ADR 1 if a decision changed.
+- [ ] **Step 5:** Add `start` and `listLocal` to the list in `android:shots`, and run `mise run android:shots`.
 - [ ] **Step 6: Run `go test ./...`,** because the app serves the guide and the policy. Expected: PASS.
 
 ### Task 8: Check the whole app
