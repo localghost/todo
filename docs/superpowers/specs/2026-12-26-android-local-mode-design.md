@@ -45,14 +45,13 @@ Not included: search, repeat and notes. The Android app does not have them yet (
 
 ## What the user sees
 
-The start screen promotes the use without an account, or shows both ways as equal (owner's decision,
-2026-12-26). The log-in form is on a second screen. One of these is still to choose on the canvas:
+The start screen promotes the use without an account (option E3, owner's decision, 2026-12-26):
 
-- **E3 (recommended):** "Use without an account" is the main button. "Log in or sign up" is the
-  second button.
-- **E2:** two equal cards, "Without an account" first and "With an account" second.
-
-Both show the text "Your list stays on this phone. The app makes no internet connection."
+- "Use without an account" is the main button. Its text is "Your list stays on this phone. The app
+  makes no internet connection."
+- "Log in or sign up" is the second button. Its text is "Your list is on the server. You can use
+  it on this phone and on the web." It opens the log-in form, which has a back arrow.
+- After a log-out, and after "Go to log-in", the app shows the log-in form.
 
 A tap on "Use without an account" opens a dialog:
 

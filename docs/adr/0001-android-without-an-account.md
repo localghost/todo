@@ -1,7 +1,7 @@
 # ADR 1: The Android app works without an account
 
 - **Date:** 2026-12-26. Last change: 2026-12-26.
-- **Status:** accepted. Decision 3 has one open point.
+- **Status:** accepted
 - **Issue:** [#21](https://github.com/localghost/todo/issues/21)
 - **Design:** [2026-12-26-android-local-mode-design.md](../superpowers/specs/2026-12-26-android-local-mode-design.md)
 
@@ -34,12 +34,13 @@ The app says that it makes no internet connection and that the data stays on the
 
 ### 3. The start screen promotes the use without an account (owner)
 
-The use without an account comes first, or both ways are at least equal. The owner expects that
-more users want to use the app without an account.
+The start screen is option E3: "Use without an account" is the main button, and "Log in or sign
+up" is the second button. The log-in form is on a second screen. The owner expects that more users
+want to use the app without an account.
 
 - **Not chosen:** E1, a second button under "Log in". It kept the log-in as the main way.
-- **Open:** E3 (without an account is the main button) or E2 (two equal cards). Both are on page
-  "17 · Android app" of the design canvas.
+- **Not chosen:** E2, two equal cards. It does not promote the use without an account.
+- The drawings are on page "17 · Android app" of the design canvas.
 
 ### 4. A local list never goes to an account (proposed)
 
