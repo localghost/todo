@@ -1,0 +1,6 @@
+<en-US>
+• Use TooDoo without an account: your list stays only on your phone, and the app makes no internet connection. Reminders and labels work too
+• New start screen: use the app without an account, or log in as before
+• If you uninstall the app, a list without an account is gone. You cannot move it to an account
+• Messages at the bottom of the screen now stay long enough to read them
+</en-US>
