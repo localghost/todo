@@ -30,20 +30,24 @@ folder does the fixed steps. You write the release notes and the guide text.
    - Only user-visible changes. Leave out refactoring, tests, build and docs-only commits.
    - Plain English for a CEFR B2 reader. At most 500 characters between the tags (Google Play's limit).
    - For the first release: a short summary of what the app does.
-4. Update the user guide, `docs/user-guide.md`, section "Android app":
+4. Update the Android page of the user guide, `docs/guide/android/index.md`:
    - Each user-visible change in the commits has a short, correct description.
    - The "Install" bullet says that the app is on Google Play:
      https://play.google.com/store/apps/details?id=com.codeleet.toodoo
-   - If a screen that a guide image shows has changed, run `mise run android:shots`. Keep only the
-     images that really changed; restore images that changed only their dates with `git checkout`.
+   - If a screen that a guide image shows has changed, run `mise run android:shots` (it writes to
+     `docs/guide/android/images/`). Keep only the images that really changed; restore images that
+     changed only their dates with `git checkout`.
+   - Change only `docs/guide/android/`. The web pages and `zensical.toml` go live with a web deploy,
+     so a release must not depend on a change there (ADR 13).
    - If a feature changed, keep the README list "What it does" right (project CLAUDE.md).
 5. Run `bash .claude/skills/play-release/release.sh finish`. It checks the notes, runs the Android and
-   guide tests, builds the signed bundle, commits, tags, fast-forwards `main` and pushes `main` and the tag.
+   guide tests and builds the guide (`mise run guide:build`), builds the signed bundle, commits, tags, fast-forwards `main` and pushes `main` and the tag.
 6. Report to the user:
    - the bundle path (`android/app/build/outputs/play/toodoo-<version>.aab`) and the release notes text,
    - the tag and the commit,
    - the next steps: in the Play Console, create a release on a track, upload the bundle, and paste the notes,
-   - that the guide change goes live with the next web deploy (`mise run fly:deploy`); this skill does not deploy.
+   - that the pushed tag publishes the Android page of the user guide on GitHub Pages in a minute or two
+     (https://localghost.github.io/todo/android/); the web app is not deployed.
 
 ## Common mistakes
 

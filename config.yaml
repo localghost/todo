@@ -4,3 +4,7 @@ password:
   # Shortest allowed password, in characters (1–200).
   # It applies when someone signs up or changes a password, not to existing passwords.
   min_length: 8
+
+# The user guide: the Help links go there, and /guide redirects there.
+# Write "" for no user guide (no links, and /guide answers 404).
+guide_url: https://localghost.github.io/todo/

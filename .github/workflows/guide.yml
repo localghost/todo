@@ -1,0 +1,50 @@
+# Publishes the user guide (docs/guide/) on GitHub Pages (ADR 13).
+#
+# It runs when a deploy or a release pushes a tag, never for a pull request:
+#   web-*        mise run fly:deploy, after a deploy that worked
+#   android-v*   the play-release skill
+# Each run builds the newest web-* tag, with docs/guide/android/ from the
+# newest android-v* tag. So the site shows only what is deployed or released.
+name: User guide
+
+on:
+  push:
+    tags: ["web-*", "android-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all tags
+      - name: Take the deployed web part and the released Android part
+        run: tools/guide/assemble.sh
+      - uses: astral-sh/setup-uv@v7
+      - name: Build
+        run: |
+          version=$(sed -n 's/^"pipx:zensical" = "\([^"]*\)".*/\1/p' mise.toml)
+          uvx --from "zensical==$version" zensical build --strict --clean
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

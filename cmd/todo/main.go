@@ -52,7 +52,7 @@ func run() error {
 		return err
 	}
 	zone := serverZone()
-	logger.Info("settings", "config", label, "min_password_length", cfg.Password.MinLength, "zone", zone.String())
+	logger.Info("settings", "config", label, "min_password_length", cfg.Password.MinLength, "guide_url", cfg.GuideURL, "zone", zone.String())
 
 	store, err := sqlite.OpenWith(*dbPath, sqlite.Options{DeleteOldItems: *deleteOldItems})
 	if err != nil {
@@ -65,7 +65,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	handler, err := web.New(todo.NewService(store), accounts, logger, web.WithSigningKey(key), web.WithTrustProxy(*trustProxy), web.WithClientIPHeader(*clientIPHeader), web.WithDefaultZone(zone), web.WithGuide(docs.Guide))
+	handler, err := web.New(todo.NewService(store), accounts, logger, web.WithSigningKey(key), web.WithTrustProxy(*trustProxy), web.WithClientIPHeader(*clientIPHeader), web.WithDefaultZone(zone), web.WithPrivacyPolicy(docs.Privacy), web.WithGuideURL(cfg.GuideURL))
 	if err != nil {
 		return err
 	}

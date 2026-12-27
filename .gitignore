@@ -5,3 +5,4 @@
 *.db-shm
 .superpowers/
 mise.local.toml
+/site/

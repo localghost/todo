@@ -23,6 +23,7 @@ about the look are only in the commits and on the design canvas.
 | [10](0010-time-zone-of-the-browser.md) | Due dates use the time zone of the browser | 2026-10-02 |
 | [11](0011-hide-done-per-user.md) | "Hide done" is a setting of the user | 2026-10-02 |
 | [12](0012-settings-file.md) | The settings are in `config.yaml`, and the shortest password has 8 characters | 2026-10-02 |
+| [13](0013-user-guide-on-github-pages.md) | The user guide is on GitHub Pages, built with Zensical | 2026-12-26 |
 
 ## Decisions in design documents
 
@@ -39,6 +40,7 @@ about the look are only in the commits and on the design canvas.
 | Android: date for a new item | [2026-11-19](../superpowers/specs/archived/2026-11-19-android-add-due-design.md) | |
 | Android: sort by due date | [2026-11-19](../superpowers/specs/archived/2026-11-19-android-sort-due-design.md) | |
 | Android: reminders like an alarm | [2026-11-29](../superpowers/specs/archived/2026-11-29-android-alarm-reminders-design.md) | |
+| User guide on GitHub Pages | [2026-12-26](../superpowers/specs/archived/2026-12-26-guide-on-github-pages-design.md) | Record 13 |
 
 ## How to add a record
 

@@ -673,8 +673,9 @@ button.sw:focus-visible, .picker-name:focus-visible, .picker-back:focus-visible,
   .confirm p { flex: none; }
 }
 
-/* The user guide at /guide (canvas page "2 · Main list"). The text comes from
-   Markdown, so the rules style plain elements inside .guide. */
+/* The privacy policy at /privacy (canvas page "2 · Main list"; it once also
+   showed the user guide, hence .guide). The text comes from Markdown, so the
+   rules style plain elements inside .guide. */
 main.guide { display: block; max-width: 760px; font-size: 17px; line-height: 1.55; }
 .guide-top { margin-bottom: 20px; font-size: 15px; }
 .guide .guide-brand { margin: 0; font-size: 30px; font-weight: 700; }
@@ -685,16 +686,6 @@ main.guide { display: block; max-width: 760px; font-size: 17px; line-height: 1.5
 .guide p, .guide ul, .guide ol { margin: 0 0 12px; }
 .guide li { margin: 2px 0; }
 .guide code { font-size: 15px; padding: 1px 5px; border-radius: 4px; background: var(--card); border: 1px solid var(--line); }
-.guide img {
-  display: block; max-width: 100%; height: auto; margin: 8px auto 18px;
-  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 2px rgba(31, 30, 27, 0.06);
-}
-/* A screenshot with its caption above it, both centered (canvas page 2,
-   "centered screenshots", option B). */
-.guide figure { margin: 8px 0 20px; text-align: center; }
-.guide figcaption { max-width: 520px; margin: 0 auto 8px; font-size: 15px; line-height: 1.45; color: var(--muted); }
-.guide figcaption b { color: var(--ink); }
-.guide figure img { margin: 0 auto; }
 .guide table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; background: var(--card); }
 .guide th, .guide td { text-align: left; vertical-align: top; padding: 7px 10px; border: 1px solid var(--line); }
 .guide th { background: var(--ground); font-weight: 700; }

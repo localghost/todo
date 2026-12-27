@@ -16,4 +16,4 @@ for _ in $(seq 50); do
   curl -fsS -o /dev/null "http://$addr/login" 2>/dev/null && break
   sleep 0.1
 done
-node tools/guide-shots/shots.mjs "http://$addr" docs/guide-images
+node tools/guide-shots/shots.mjs "http://$addr" docs/guide/images

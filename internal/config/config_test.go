@@ -22,6 +22,22 @@ func TestDefault(t *testing.T) {
 	if n := config.Default().Password.MinLength; n != 8 {
 		t.Fatalf("default min_length = %d, want 8", n)
 	}
+	if u := config.Default().GuideURL; u != "https://localghost.github.io/todo/" {
+		t.Fatalf("default guide_url = %q", u)
+	}
+}
+
+func TestLoadGuideURL(t *testing.T) {
+	for _, tc := range []struct{ name, text, want string }{
+		{"left out", "password:\n  min_length: 12\n", config.DefaultGuideURL},
+		{"own guide", "guide_url: https://example.org/help/\n", "https://example.org/help/"},
+		{"no guide", "guide_url: \"\"\n", ""},
+	} {
+		cfg, _, err := config.Load(write(t, tc.text), false)
+		if err != nil || cfg.GuideURL != tc.want {
+			t.Errorf("%s: guide_url = %q, %v; want %q", tc.name, cfg.GuideURL, err, tc.want)
+		}
+	}
 }
 
 func TestLoad(t *testing.T) {
@@ -67,6 +83,9 @@ func TestLoadRejectsBadFiles(t *testing.T) {
 		{"empty value", "password:\n  min_length:\n", "no value"},
 		{"null value", "password:\n  min_length: null\n", "no value"},
 		{"null section", "password: null\n", "no value"},
+		{"guide_url empty value", "guide_url:\n", "guide_url has no value"},
+		{"guide_url not an address", "guide_url: docs/guide\n", "guide_url must be"},
+		{"guide_url javascript", "guide_url: \"javascript:alert(1)\"\n", "guide_url must be"},
 	} {
 		path := write(t, tc.text)
 		_, _, err := config.Load(path, false)

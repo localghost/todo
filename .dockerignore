@@ -1,7 +1,9 @@
 .git
 .superpowers
 .air.toml
-# The image needs docs/embed.go, docs/user-guide.md and docs/guide-images/ (the guide at /guide).
+# The image needs docs/embed.go and docs/privacy-policy.md (/privacy). The user guide
+# (docs/guide/) is on GitHub Pages, so the image does not need it.
+docs/guide
 docs/superpowers
 docs/deploy.md
 docs/future-work.md

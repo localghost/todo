@@ -6,7 +6,7 @@
 #   release.sh finish                                tests, builds, commits, tags, pushes
 #
 # Between the two, the agent writes android/play/release-notes/<version>.txt
-# and updates the user guide.
+# and updates the Android page of the user guide (docs/guide/android/).
 set -euo pipefail
 
 gradle_file=android/app/build.gradle.kts
@@ -35,7 +35,7 @@ bump() {
 # The commits since the last release that a release can be about.
 release_commits() {
   local tag; tag=$(last_tag)
-  git log --format='%h %s' ${tag:+"$tag..HEAD"} -- android docs/user-guide.md
+  git log --format='%h %s' ${tag:+"$tag..HEAD"} -- android docs/guide/android
 }
 
 # The checkout of main (the first worktree that has it).
@@ -117,7 +117,8 @@ finish() {
 
   echo "== tests"
   (cd android && ./gradlew -q testDebugUnitTest verifyPaparazziDebug)
-  go test ./internal/web/
+  go test ./docs/
+  mise run guide:build
 
   echo "== bundle"
   (cd android && ./gradlew -q bundleRelease)
