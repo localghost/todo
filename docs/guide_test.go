@@ -26,7 +26,8 @@ func pages(t *testing.T) map[string]string {
 	return out
 }
 
-var image = regexp.MustCompile(`!\[[^\]]*\]\(([^)\s]+)\)(\n/// caption\n)?`)
+// An image can have attributes, such as { width="280" }, before its caption.
+var image = regexp.MustCompile(`!\[[^\]]*\]\(([^)\s]+)\)(?:\{[^}\n]*\})?(\n/// caption\n)?`)
 
 // Every screenshot exists and has a caption under it (a "/// caption" block).
 // `mise run guide:build` checks the links too, but needs Zensical; this test
@@ -59,6 +60,47 @@ func TestGuideImagesInTheirPart(t *testing.T) {
 			if strings.HasPrefix(full, "guide/android/") != android {
 				t.Errorf("%s shows %s from the other part of the guide", path, m[1])
 			}
+		}
+	}
+}
+
+var (
+	heading = regexp.MustCompile(`(?m)^#{1,3} .*$`)
+	// An image with its caption block.
+	figure = regexp.MustCompile(`(?s)!\[[^\]]*\]\([^)]+\)[^\n]*\n/// caption\n.*?\n///`)
+)
+
+// On the Android page each feature has its text first and its screenshot
+// directly after it: no two images follow each other without text between
+// them, and no section starts with an image.
+func TestAndroidGuideTextBeforeEachImage(t *testing.T) {
+	b, err := os.ReadFile("guide/android/index.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	md := string(b)
+	end := 0
+	for _, f := range figure.FindAllStringIndex(md, -1) {
+		between := md[end:f[0]]
+		if hs := heading.FindAllStringIndex(between, -1); hs != nil {
+			between = between[hs[len(hs)-1][1]:]
+		}
+		if strings.TrimSpace(between) == "" {
+			t.Errorf("no text directly before %s", strings.SplitN(md[f[0]:], "\n", 2)[0])
+		}
+		end = f[1]
+	}
+	if end == 0 {
+		t.Error("no images on the Android page")
+	}
+
+	files, err := filepath.Glob("guide/android/images/*.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range files {
+		if !strings.Contains(md, "(images/"+filepath.Base(f)+")") {
+			t.Errorf("the Android page does not show %s", f)
 		}
 	}
 }
